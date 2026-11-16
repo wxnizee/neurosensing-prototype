@@ -62,7 +62,7 @@
     /* Mobile Phone Frame Sized to Fit Desktop Viewport Without Scrolling */
     .phone-frame {
       width: 380px;
-      height: calc(100vh - 62px);
+      height: calc(100vh - 32px);
       max-height: 760px;
       min-height: 520px;
       border-radius: 38px;
@@ -113,52 +113,6 @@
   </style>
 </head>
 <body>
-
-  <!-- ===================================================================== -->
-  <!-- ULTRA-COMPACT TOP BAR (40px height, 8px bottom margin)                -->
-  <!-- Contains ONLY NeuroSenSing Prototype Title + 3-View Toggle            -->
-  <!-- ===================================================================== -->
-  <header class="w-full max-w-[680px] h-[40px] mb-[8px] bg-white border border-[#E5DEC9] rounded-xl px-3 flex items-center justify-between shadow-sm shrink-0">
-    <!-- Orange Brain-Network Icon + Title -->
-    <div class="flex items-center gap-2">
-      <div class="w-6 h-6 rounded-lg bg-neuro-deepOrange flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-4 h-4 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M32 46 C20 46 10 38 10 27 C10 16 20 10 33 10 C46 10 54 17 54 28 C54 37 47 43 39 45 L37 53 L30 46 Z" />
-          <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
-          <circle cx="34" cy="17" r="2.5" fill="currentColor"/>
-          <circle cx="44" cy="24" r="2.5" fill="currentColor"/>
-          <circle cx="28" cy="31" r="2.5" fill="currentColor"/>
-          <circle cx="41" cy="35" r="2.5" fill="currentColor"/>
-          <circle cx="18" cy="34" r="2.5" fill="currentColor"/>
-          <line x1="22" y1="22" x2="34" y2="17" />
-          <line x1="34" y1="17" x2="44" y2="24" />
-          <line x1="22" y1="22" x2="28" y2="31" />
-          <line x1="34" y1="17" x2="28" y2="31" />
-          <line x1="44" y1="24" x2="28" y2="31" />
-          <line x1="44" y1="24" x2="41" y2="35" />
-          <line x1="28" y1="31" x2="41" y2="35" />
-          <line x1="22" y1="22" x2="18" y2="34" />
-          <line x1="18" y1="34" x2="28" y2="31" />
-        </svg>
-      </div>
-      <span class="font-display font-bold text-xs sm:text-[13px] text-neuro-ink tracking-tight whitespace-nowrap">
-        NeuroSenSing Prototype
-      </span>
-    </div>
-
-    <!-- 3-View Links (each view is its own page) -->
-    <nav class="flex items-center gap-1 bg-[#F4EFEA] p-0.5 rounded-lg border border-neuro-border" aria-label="Role View Switcher">
-      <a href="patient.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all text-neuro-muted hover:text-neuro-ink whitespace-nowrap">
-        Patient View
-      </a>
-      <a href="caregiver.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all text-neuro-muted hover:text-neuro-ink whitespace-nowrap">
-        Caregiver View
-      </a>
-      <a href="community-partner.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all bg-neuro-orange text-white shadow-sm whitespace-nowrap" aria-current="page">
-        Community Care Partner View
-      </a>
-    </nav>
-  </header>
 
   <!-- ===================================================================== -->
   <!-- MOBILE PHONE PROTOTYPE FRAME                                          -->
