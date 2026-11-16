@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroSenSing Prototype — Community Care Partner View</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            neuro: {
+              orange: '#E07A53',      // Primary button & active icon terracotta from screenshots
+              deepOrange: '#D96B43',  // Splash logo coral-orange from screenshots
+              darkOrange: '#C55A32',
+              blush: '#FDF5F2',       // Soft warm blush banner background
+              peach: '#F9EBE5',       // Soft tint container
+              border: '#EFECE9',      // Warm gray card border
+              canvas: '#FAF8F6',      // Subtle warm app canvas
+              teal: '#2E7D6B',        // Calm secondary accent
+              tealLight: '#EBF5F2',
+              amber: '#D99B26',       // Warm highlight accent
+              amberLight: '#FDF6E7',
+              ink: '#1E1E1E',         // Dark charcoal primary text
+              muted: '#68635F',       // Muted warm gray secondary text
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Lock outer page to 100vh so it fits on desktop screens without scrolling */
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #F4EFEA;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mobile Phone Frame Sized to Fit Desktop Viewport Without Scrolling */
+    .phone-frame {
+      width: 380px;
+      height: calc(100vh - 62px);
+      max-height: 760px;
+      min-height: 520px;
+      border-radius: 38px;
+      border: 8px solid #1E1E1E;
+      background: #FAF8F6;
+      box-shadow: 0 18px 48px rgba(30, 30, 30, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Subtle Scrollbar Inside Phone Screen */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(224, 122, 83, 0.32);
+      border-radius: 9999px;
+    }
+
+    /* Attention Banner Style on Community Care Partner Cards */
+    .attention-banner {
+      background: linear-gradient(90deg, #DC2626 0%, #B91C1C 100%);
+      color: #FFFFFF;
+    }
+
+    /* Screen Transitions */
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-screen {
+      animation: fadeInSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Senior Large Text Accessibility Toggle */
+    .senior-lg-text p,
+    .senior-lg-text span,
+    .senior-lg-text li {
+      font-size: 1.05em;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- ULTRA-COMPACT TOP BAR (40px height, 8px bottom margin)                -->
+  <!-- Contains ONLY NeuroSenSing Prototype Title + 3-View Toggle            -->
+  <!-- ===================================================================== -->
+  <header class="w-full max-w-[680px] h-[40px] mb-[8px] bg-white border border-[#E5DEC9] rounded-xl px-3 flex items-center justify-between shadow-sm shrink-0">
+    <!-- Orange Brain-Network Icon + Title -->
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-lg bg-neuro-deepOrange flex items-center justify-center shadow-sm shrink-0">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 46 C20 46 10 38 10 27 C10 16 20 10 33 10 C46 10 54 17 54 28 C54 37 47 43 39 45 L37 53 L30 46 Z" />
+          <circle cx="22" cy="22" r="2.5" fill="currentColor"/>
+          <circle cx="34" cy="17" r="2.5" fill="currentColor"/>
+          <circle cx="44" cy="24" r="2.5" fill="currentColor"/>
+          <circle cx="28" cy="31" r="2.5" fill="currentColor"/>
+          <circle cx="41" cy="35" r="2.5" fill="currentColor"/>
+          <circle cx="18" cy="34" r="2.5" fill="currentColor"/>
+          <line x1="22" y1="22" x2="34" y2="17" />
+          <line x1="34" y1="17" x2="44" y2="24" />
+          <line x1="22" y1="22" x2="28" y2="31" />
+          <line x1="34" y1="17" x2="28" y2="31" />
+          <line x1="44" y1="24" x2="28" y2="31" />
+          <line x1="44" y1="24" x2="41" y2="35" />
+          <line x1="28" y1="31" x2="41" y2="35" />
+          <line x1="22" y1="22" x2="18" y2="34" />
+          <line x1="18" y1="34" x2="28" y2="31" />
+        </svg>
+      </div>
+      <span class="font-display font-bold text-xs sm:text-[13px] text-neuro-ink tracking-tight whitespace-nowrap">
+        NeuroSenSing Prototype
+      </span>
+    </div>
+
+    <!-- 3-View Links (each view is its own page) -->
+    <nav class="flex items-center gap-1 bg-[#F4EFEA] p-0.5 rounded-lg border border-neuro-border" aria-label="Role View Switcher">
+      <a href="patient.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all text-neuro-muted hover:text-neuro-ink whitespace-nowrap">
+        Patient View
+      </a>
+      <a href="caregiver.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all text-neuro-muted hover:text-neuro-ink whitespace-nowrap">
+        Caregiver View
+      </a>
+      <a href="community-partner.html" class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all bg-neuro-orange text-white shadow-sm whitespace-nowrap" aria-current="page">
+        Community Care Partner View
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE PHONE PROTOTYPE FRAME                                          -->
+  <!-- ===================================================================== -->
+  <div class="phone-frame text-neuro-ink" id="phoneViewport">
+
+    <!-- 1. iOS TestFlight Status Bar (Matches Uploaded Screenshots) -->
+    <div class="bg-white px-4 pt-2 pb-1.5 flex items-center justify-between text-neuro-ink shrink-0 border-b border-gray-100 z-20">
+      <div class="flex flex-col leading-none">
+        <span class="font-bold text-[13px] tracking-tight pl-0.5">8:32</span>
+        <button onclick="openOnboardingScreen()" class="text-[9.5px] font-semibold text-neuro-ink flex items-center gap-0.5 hover:text-neuro-orange transition mt-0.5" title="Open TestFlight Study Screen">
+          <span>◄ TestFlight</span>
+        </button>
+      </div>
+
+      <!-- Active View Indicator Pill inside Phone -->
+      <div id="inPhoneRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-neuro-deepOrange"></span>
+        <span id="inPhoneRoleText">Community Care Partner</span>
+      </div>
+
+      <!-- Signal, WiFi, Battery -->
+      <div class="flex items-center gap-1 text-[10px] text-neuro-ink">
+        <span class="font-bold tracking-tighter">::::</span>
+        <i class="fa-solid fa-wifi text-[10px]"></i>
+        <div class="w-5 h-2.5 border border-neuro-ink rounded-[2px] p-[1px] flex items-center">
+          <div class="w-full h-full bg-neuro-ink rounded-[0.5px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. In-Phone Toast Notification Banner -->
+    <div id="phoneToast" class="hidden absolute top-12 left-3 right-3 z-50 bg-neuro-ink text-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-white/15 flex items-start gap-2.5 transition-all">
+      <div class="w-6 h-6 rounded-full bg-neuro-orange flex items-center justify-center shrink-0 mt-0.5">
+        <i class="fa-solid fa-check text-white text-[10px]"></i>
+      </div>
+      <div class="flex-1 text-[11px] leading-snug">
+        <p class="font-bold text-white" id="phoneToastTitle">Updated</p>
+        <p class="text-gray-200 mt-0.5" id="phoneToastBody">Action saved.</p>
+      </div>
+      <button onclick="hidePhoneToast()" class="text-gray-400 hover:text-white text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- 3. Scrollable Main Screen Container -->
+    <main id="phoneScreenContent" class="flex-1 overflow-y-auto phone-scroll px-3.5 pt-2.5 pb-4 space-y-3">
+      <!-- Populated dynamically by renderPhoneApp() -->
+    </main>
+
+    <!-- 4. In-Phone Reader & Website Preview Modal -->
+    <div id="phoneModal" class="hidden absolute inset-0 top-[42px] bg-neuro-canvas z-40 flex flex-col">
+      <div class="bg-white px-3.5 py-2.5 border-b border-neuro-border flex items-center justify-between shrink-0">
+        <button onclick="closePhoneModal()" class="flex items-center gap-1.5 text-xs font-bold text-neuro-orange hover:text-neuro-darkOrange">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </button>
+        <span id="phoneModalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-neuro-blush text-neuro-deepOrange">
+          Article
+        </span>
+      </div>
+      <div id="phoneModalContent" class="flex-1 overflow-y-auto phone-scroll p-3.5 space-y-3"></div>
+    </div>
+
+    <!-- 5. TestFlight Onboarding Overlay (Exact Match of Uploaded Screenshots 1 & 2) -->
+    <div id="onboardingOverlay" class="hidden absolute inset-0 top-[42px] bg-white z-40 flex flex-col">
+      <div class="bg-neuro-blush/80 px-3.5 py-1.5 border-b border-neuro-border flex items-center justify-between text-[10.5px]">
+        <div class="flex items-center gap-1">
+          <button onclick="setOnboardingSlide('splash')" id="btnSlideSplash" class="px-2 py-0.5 rounded font-semibold text-neuro-muted hover:text-neuro-ink">
+            1. Splash Logo
+          </button>
+          <button onclick="setOnboardingSlide('guidelines')" id="btnSlideGuidelines" class="px-2 py-0.5 rounded font-semibold bg-neuro-orange text-white">
+            2. Study Welcome
+          </button>
+        </div>
+        <button onclick="closeOnboardingScreen()" class="font-bold text-neuro-deepOrange hover:underline">
+          Back to App →
+        </button>
+      </div>
+
+      <!-- Slide 1: Splash Logo (Screenshot 1) -->
+      <div id="slideSplashContent" class="hidden flex-1 flex flex-col items-center justify-center bg-white p-6">
+        <div class="w-24 h-24 rounded-[24px] bg-neuro-deepOrange flex items-center justify-center shadow-md">
+          <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 46 C20 46 10 38 10 27 C10 16 20 10 33 10 C46 10 54 17 54 28 C54 37 47 43 39 45 L37 53 L30 46 Z" />
+            <circle cx="22" cy="22" r="2.6" fill="currentColor"/>
+            <circle cx="34" cy="17" r="2.6" fill="currentColor"/>
+            <circle cx="44" cy="24" r="2.6" fill="currentColor"/>
+            <circle cx="28" cy="31" r="2.6" fill="currentColor"/>
+            <circle cx="41" cy="35" r="2.6" fill="currentColor"/>
+            <circle cx="18" cy="34" r="2.6" fill="currentColor"/>
+            <line x1="22" y1="22" x2="34" y2="17" />
+            <line x1="34" y1="17" x2="44" y2="24" />
+            <line x1="22" y1="22" x2="28" y2="31" />
+            <line x1="34" y1="17" x2="28" y2="31" />
+            <line x1="44" y1="24" x2="28" y2="31" />
+            <line x1="44" y1="24" x2="41" y2="35" />
+            <line x1="28" y1="31" x2="41" y2="35" />
+            <line x1="22" y1="22" x2="18" y2="34" />
+            <line x1="18" y1="34" x2="28" y2="31" />
+          </svg>
+        </div>
+        <button onclick="setOnboardingSlide('guidelines')" class="mt-6 px-4 py-2 rounded-xl bg-neuro-orange text-white text-xs font-semibold shadow">
+          View Study Guidelines →
+        </button>
+      </div>
+
+      <!-- Slide 2: NeuroSenSing Study Guidelines (Screenshot 2) -->
+      <div id="slideGuidelinesContent" class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-3 bg-white">
+        <div class="bg-neuro-blush rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-[#F5E3DC]">
+          <div class="space-y-1">
+            <h2 class="font-display font-extrabold text-lg text-neuro-ink tracking-tight">NeuroSenSing</h2>
+            <p class="text-[11px] text-neuro-muted leading-snug">
+              Harnessing Digital Phenotyping for Remote Monitoring of Cognition in Early-Stage Alzheimer's Disease
+            </p>
+          </div>
+          <div class="w-16 h-14 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 80" class="w-full h-full">
+              <ellipse cx="50" cy="68" rx="42" ry="5" fill="#E8EEF5" />
+              <circle cx="38" cy="28" r="7" fill="#1E1E1E" />
+              <path d="M32 36 Q38 35 43 42 L48 56 L30 56 Z" fill="#1E1E1E" />
+              <path d="M44 54 L66 54 L72 64 L58 65 Z" fill="#1D4ED8" />
+              <rect x="46" y="38" width="12" height="9" rx="1.5" fill="#E07A53" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="text-[11.5px] text-neuro-ink leading-relaxed px-0.5">
+          Thank you for joining the NeuroSenSing study. Your participation helps advance cognitive health monitoring with wearable and smartphone data.
+        </p>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-neuro-border shadow-sm space-y-2">
+          <h3 class="font-display font-bold text-xs text-neuro-ink">Guidelines</h3>
+          <p class="text-[11px] text-neuro-muted leading-snug">
+            To support the success of the study and data quality, please follow these guidelines:
+          </p>
+          <ul class="space-y-2 pt-0.5 text-[11.5px] text-neuro-ink">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-circle-check text-neuro-orange mt-0.5"></i>
+              <span>Wear your Fitbit during daily activities and sleep.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-circle-check text-neuro-orange mt-0.5"></i>
+              <span>Keep your phone's location services enabled.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-circle-check text-neuro-orange mt-0.5"></i>
+              <span>Complete the questionnaire and cognitive assessment at the start and end of the study.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-circle-check text-neuro-orange mt-0.5"></i>
+              <span>Sync the NeuroSenSing and Fitbit apps at least every five days and keep them running in the background.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-neuro-border shadow-sm space-y-0.5">
+          <h3 class="font-display font-bold text-xs text-neuro-ink">Contact</h3>
+          <p class="text-[11px] text-neuro-muted">For enquiries, contact the study team at:</p>
+          <p class="text-[11.5px] font-medium text-neuro-ink underline">NeuroSenSing@nni.com.sg</p>
+        </div>
+
+        <button onclick="closeOnboardingScreen()" class="w-full py-3 rounded-xl bg-neuro-orange hover:bg-neuro-darkOrange text-white font-semibold text-xs shadow flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-qrcode"></i>
+          <span>Login / Register with QR Code</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. Sticky Bottom Navigation Bar -->
+    <nav id="phoneBottomNav" class="bg-white border-t border-neuro-border px-1.5 pt-1.5 pb-1 flex items-center justify-around shrink-0 z-20"></nav>
+
+    <!-- iOS Home Indicator -->
+    <div class="bg-white pb-1.5 pt-0.5 flex justify-center shrink-0">
+      <div class="w-28 h-1 bg-black/80 rounded-full"></div>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE CONTROLLERS                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE FOR PERSONA: JOHN TAN (AGE 72, MCI, QUEENSTOWN) & APP VIEWS
+    // -------------------------------------------------------------------------
+
+    const state = {
+      role: 'partner',                 // 'patient' | 'caregiver' | 'partner'
+      tab: 'home',                     // 'home' | 'data' | 'articles' | 'programmes' | 'profile'
+      articleFilter: 'all',            // Patient: 'all' | 'lived' | 'science'
+      caregiverArticleFilter: 'all',   // Caregiver: 'all' | 'care' | 'mental'
+      programmeFilter: 'nearest',      // 'nearest' | 'short' | 'home' | 'all'
+      partnerFilter: 'all',            // 'all' | 'attention' | 'ontrack'
+      selectedPartnerPatientId: null,  // null (Dashboard) or patient ID string
+      largeFont: false,
+      reminder3pmActive: true,
+      sarahHearted: false,
+
+      // John Tan's Daily Metrics
+      todaySteps: 1120,
+      goalSteps: 2000,                 // Displayed as "Current Goal: 2k"
+      peakSpeed: 70,                   // 70 steps/min at 8 AM
+
+      // 7-Day Step Count (Mon - Today: 1,120)
+      weeklySteps: [
+        { day: 'Mon',   steps: 980,  isToday: false },
+        { day: 'Tue',   steps: 1050, isToday: false },
+        { day: 'Wed',   steps: 940,  isToday: false },
+        { day: 'Thu',   steps: 1180, isToday: false },
+        { day: 'Fri',   steps: 1020, isToday: false },
+        { day: 'Sat',   steps: 1260, isToday: false },
+        { day: 'Today', steps: 1120, isToday: true }
+      ],
+
+      // Walking Speed (steps/min) against Hours of the Day (6 AM to 8 PM)
+      hourlySpeed: [
+        { hour: '6a',  speed: 22 },
+        { hour: '7a',  speed: 46 },
+        { hour: '8a',  speed: 70 },
+        { hour: '9a',  speed: 54 },
+        { hour: '10a', speed: 38 },
+        { hour: '11a', speed: 34 },
+        { hour: '12p', speed: 42 },
+        { hour: '1p',  speed: 16 },
+        { hour: '2p',  speed: 12 },
+        { hour: '3p',  speed: 44 },
+        { hour: '4p',  speed: 52 },
+        { hour: '5p',  speed: 58 },
+        { hour: '6p',  speed: 40 },
+        { hour: '7p',  speed: 26 },
+        { hour: '8p',  speed: 18 }
+      ],
+
+      // Steps Across the Day by Hour (6 AM to 8 PM)
+      hourlySteps: [
+        { hour: '6a',  steps: 40,  quiet: false },
+        { hour: '7a',  steps: 165, quiet: false },
+        { hour: '8a',  steps: 280, quiet: false },
+        { hour: '9a',  steps: 195, quiet: false },
+        { hour: '10a', steps: 95,  quiet: false },
+        { hour: '11a', steps: 70,  quiet: false },
+        { hour: '12p', steps: 85,  quiet: false },
+        { hour: '1p',  steps: 12,  quiet: true },
+        { hour: '2p',  steps: 8,   quiet: true },
+        { hour: '3p',  steps: 65,  quiet: false },
+        { hour: '4p',  steps: 105, quiet: false },
+        { hour: '5p',  steps: 0,   quiet: false },
+        { hour: '6p',  steps: 0,   quiet: false },
+        { hour: '7p',  steps: 0,   quiet: false },
+        { hour: '8p',  steps: 0,   quiet: false }
+      ],
+
+      // Daily Inspiration Quote (Patient Home ONLY)
+      quote: "Every step forward, no matter how small, is a step toward a stronger mind and brighter day.",
+
+      // Daughter Sarah Tan's Encouragement Note
+      sarahNote: {
+        from: "Sarah Tan (Daughter)",
+        time: "Today, 8:15 AM",
+        text: "Good morning Dad! You are doing so well this week. Let's take a brisk 15-minute walk around Dawson Park together after dinner!"
+      },
+
+      // Recommended Actions (No bracketed baseline notes, no category labels)
+      actions: [
+        {
+          id: 'act-1',
+          text: 'Walk 880 more steps today to reach your 2,000-step goal.',
+          done: false
+        },
+        {
+          id: 'act-2',
+          text: 'Include 15–20 minutes of brisk walking during your morning or evening stroll.',
+          done: false
+        },
+        {
+          id: 'act-3',
+          text: 'Take a short 5-minute walk around the block at 3:00 PM.',
+          done: true
+        }
+      ]
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. PATIENT ARTICLES CATALOG (3 REAL STORIES + 9 PUBLISHED PAPERS)
+    // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // 3. CAREGIVER SOURCED ARTICLES (PROVIDING CARE TIPS & MENTAL HEALTH)
+    // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // 4. SINGAPORE COMMUNITY PROGRAMMES NEAR QUEENSTOWN (WITH PROXIMITY FILTER)
+    // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // 5. COMMUNITY CARE PARTNER COHORT DATA (4 QUEENSTOWN SENIORS)
+    // -------------------------------------------------------------------------
+
+    const PARTNER_PATIENTS = [
+      {
+        id: 'lim-mei-ling',
+        name: 'Mdm Lim Mei Ling',
+        initials: 'ML',
+        code: '#NS-2019',
+        age: 76,
+        condition: 'MCI',
+        block: 'Blk 42 Margaret Drive, Queenstown',
+        status: 'attention',
+        attentionType: 'steps',
+        attentionTitle: 'ATTENTION: Last 7 Days Low Steps',
+        attentionDetail: '7-day average dropped to 940 steps/day (-48% below her 1,800-step baseline).',
+        todaySteps: 860,
+        avg7DaySteps: 940,
+        baselineSteps: 1800,
+        goalSteps: 2000,
+        peakSpeed: 54,
+        lastSleepHrs: 6.6,
+        baselineSleepHrs: 6.8,
+        sleepEfficiency: '84%',
+        restingHR: 72,
+        peakHR: 98,
+        weeklySteps: [
+          { day: 'Mon', steps: 1020, isToday: false },
+          { day: 'Tue', steps: 980,  isToday: false },
+          { day: 'Wed', steps: 920,  isToday: false },
+          { day: 'Thu', steps: 950,  isToday: false },
+          { day: 'Fri', steps: 890,  isToday: false },
+          { day: 'Sat', steps: 960,  isToday: false },
+          { day: 'Today', steps: 860, isToday: true }
+        ],
+        hourlySpeed: [
+          { hour: '6a', speed: 15 }, { hour: '7a', speed: 34 }, { hour: '8a', speed: 54 },
+          { hour: '9a', speed: 38 }, { hour: '10a', speed: 24 }, { hour: '11a', speed: 20 },
+          { hour: '12p', speed: 28 }, { hour: '1p', speed: 10 }, { hour: '2p', speed: 8 },
+          { hour: '3p', speed: 14 }, { hour: '4p', speed: 30 }, { hour: '5p', speed: 36 },
+          { hour: '6p', speed: 25 }, { hour: '7p', speed: 18 }, { hour: '8p', speed: 12 }
+        ],
+        hourlySteps: [
+          { hour: '6a', steps: 20, quiet: false }, { hour: '7a', steps: 110, quiet: false },
+          { hour: '8a', steps: 190, quiet: false }, { hour: '9a', steps: 130, quiet: false },
+          { hour: '10a', steps: 70, quiet: false }, { hour: '11a', steps: 50, quiet: false },
+          { hour: '12p', steps: 65, quiet: false }, { hour: '1p', steps: 8, quiet: true },
+          { hour: '2p', steps: 6, quiet: true }, { hour: '3p', steps: 12, quiet: true },
+          { hour: '4p', steps: 95, quiet: false }, { hour: '5p', steps: 104, quiet: false },
+          { hour: '6p', steps: 0, quiet: false }, { hour: '7p', steps: 0, quiet: false },
+          { hour: '8p', steps: 0, quiet: false }
+        ],
+        weeklySleep: [
+          { day: 'Mon', hrs: 6.8 }, { day: 'Tue', hrs: 6.5 }, { day: 'Wed', hrs: 6.7 },
+          { day: 'Thu', hrs: 6.4 }, { day: 'Fri', hrs: 6.9 }, { day: 'Sat', hrs: 6.5 },
+          { day: 'Last', hrs: 6.6 }
+        ],
+        hourlyHR: [
+          { hour: '6a', bpm: 68 }, { hour: '8a', bpm: 98 }, { hour: '10a', bpm: 78 },
+          { hour: '12p', bpm: 75 }, { hour: '2p', bpm: 70 }, { hour: '4p', bpm: 86 },
+          { hour: '6p', bpm: 76 }, { hour: '8p', bpm: 71 }
+        ],
+        interventions: [
+          {
+            title: '1. Follow-Up Call & Gentle Step Recovery (Target: 1,500 -> 2,000 steps/day)',
+            detail: 'Check in on Mdm Lim regarding her 7-day step drop (940 avg vs 1,800 baseline) and arrange a buddy walk to Margaret Drive market.'
+          },
+          {
+            title: '2. Supervised Morning Brisk Walk (15 mins at >=40 steps/min)',
+            detail: 'Encourage a short morning brisk walk around Dawson Park to lift her peak cadence back above 65 steps/min.'
+          },
+          {
+            title: '3. Break Up 1:00–4:00 PM Sedentary Window',
+            detail: 'Enable 3:00 PM movement prompt and invite her to twice-weekly HAPPY sessions at Mei Ling Street AAC.'
+          }
+        ]
+      },
+      {
+        id: 'ahmad-osman',
+        name: 'Mr Ahmad Bin Osman',
+        initials: 'AO',
+        code: '#NS-2031',
+        age: 74,
+        condition: 'Early MCI',
+        block: 'Blk 18 Holland Drive, Queenstown',
+        status: 'attention',
+        attentionType: 'sleep',
+        attentionTitle: 'ATTENTION: Sleep Duration Below Baseline',
+        attentionDetail: 'Last night sleep dropped to 4.1 hrs (-2.7 hrs below his 6.8 hr baseline); 4 restless awakenings between 1–4 AM.',
+        todaySteps: 2150,
+        avg7DaySteps: 2240,
+        baselineSteps: 2100,
+        goalSteps: 3000,
+        peakSpeed: 76,
+        lastSleepHrs: 4.1,
+        baselineSleepHrs: 6.8,
+        sleepEfficiency: '61%',
+        restingHR: 74,
+        peakHR: 108,
+        weeklySteps: [
+          { day: 'Mon', steps: 2280, isToday: false },
+          { day: 'Tue', steps: 2350, isToday: false },
+          { day: 'Wed', steps: 2190, isToday: false },
+          { day: 'Thu', steps: 2410, isToday: false },
+          { day: 'Fri', steps: 2120, isToday: false },
+          { day: 'Sat', steps: 2180, isToday: false },
+          { day: 'Today', steps: 2150, isToday: true }
+        ],
+        hourlySpeed: [
+          { hour: '6a', speed: 30 }, { hour: '7a', speed: 58 }, { hour: '8a', speed: 76 },
+          { hour: '9a', speed: 62 }, { hour: '10a', speed: 44 }, { hour: '11a', speed: 38 },
+          { hour: '12p', speed: 45 }, { hour: '1p', speed: 20 }, { hour: '2p', speed: 18 },
+          { hour: '3p', speed: 42 }, { hour: '4p', speed: 56 }, { hour: '5p', speed: 64 },
+          { hour: '6p', speed: 48 }, { hour: '7p', speed: 30 }, { hour: '8p', speed: 20 }
+        ],
+        hourlySteps: [
+          { hour: '6a', steps: 80, quiet: false }, { hour: '7a', steps: 290, quiet: false },
+          { hour: '8a', steps: 420, quiet: false }, { hour: '9a', steps: 310, quiet: false },
+          { hour: '10a', steps: 180, quiet: false }, { hour: '11a', steps: 140, quiet: false },
+          { hour: '12p', steps: 175, quiet: false }, { hour: '1p', steps: 22, quiet: true },
+          { hour: '2p', steps: 18, quiet: true }, { hour: '3p', steps: 160, quiet: false },
+          { hour: '4p', steps: 210, quiet: false }, { hour: '5p', steps: 145, quiet: false },
+          { hour: '6p', steps: 0, quiet: false }, { hour: '7p', steps: 0, quiet: false },
+          { hour: '8p', steps: 0, quiet: false }
+        ],
+        weeklySleep: [
+          { day: 'Mon', hrs: 6.7 }, { day: 'Tue', hrs: 6.5 }, { day: 'Wed', hrs: 5.8 },
+          { day: 'Thu', hrs: 4.9 }, { day: 'Fri', hrs: 4.5 }, { day: 'Sat', hrs: 4.3 },
+          { day: 'Last', hrs: 4.1 }
+        ],
+        hourlyHR: [
+          { hour: '6a', bpm: 72 }, { hour: '8a', bpm: 108 }, { hour: '10a', bpm: 82 },
+          { hour: '12p', bpm: 79 }, { hour: '2p', bpm: 75 }, { hour: '4p', bpm: 94 },
+          { hour: '6p', bpm: 80 }, { hour: '8p', bpm: 74 }
+        ],
+        interventions: [
+          {
+            title: '1. Daytime Sunlight Walk & Sleep Hygiene Review (Target: >=6.5 hrs sleep)',
+            detail: 'Review fragmented night sleep (4.1 hrs vs 6.8 hr baseline); encourage morning sunlight walk before 9:00 AM and avoid late afternoon naps.'
+          },
+          {
+            title: '2. Maintain Progressive Step Goal (3,000 steps/day)',
+            detail: 'Continue steady daily stepping (currently averaging 2,240 steps/day) while shifting brisk walking earlier to 4:30 PM.'
+          },
+          {
+            title: '3. Evening Wind-Down Routine',
+            detail: 'Recommend light stretching at 8:30 PM and consistent 10:00 PM bedtime.'
+          }
+        ]
+      },
+      {
+        id: 'john-tan',
+        name: 'John Tan',
+        initials: 'JT',
+        code: '#NS-2048',
+        age: 72,
+        condition: 'MCI',
+        block: 'Blk 85 Dawson Road, Queenstown',
+        status: 'ontrack',
+        attentionType: null,
+        attentionTitle: null,
+        attentionDetail: 'Progressing steadily (+12% above 1,000-step baseline; 1,120 steps today toward 2,000-step goal).',
+        todaySteps: 1120,
+        avg7DaySteps: 1079,
+        baselineSteps: 1000,
+        goalSteps: 2000,
+        peakSpeed: 70,
+        lastSleepHrs: 7.1,
+        baselineSleepHrs: 7.0,
+        sleepEfficiency: '88%',
+        restingHR: 68,
+        peakHR: 104,
+        weeklySteps: state.weeklySteps,
+        hourlySpeed: state.hourlySpeed,
+        hourlySteps: state.hourlySteps,
+        weeklySleep: [
+          { day: 'Mon', hrs: 6.9 }, { day: 'Tue', hrs: 7.2 }, { day: 'Wed', hrs: 6.8 },
+          { day: 'Thu', hrs: 7.1 }, { day: 'Fri', hrs: 7.0 }, { day: 'Sat', hrs: 7.3 },
+          { day: 'Last', hrs: 7.1 }
+        ],
+        hourlyHR: [
+          { hour: '6a', bpm: 64 }, { hour: '8a', bpm: 104 }, { hour: '10a', bpm: 76 },
+          { hour: '12p', bpm: 74 }, { hour: '2p', bpm: 68 }, { hour: '4p', bpm: 92 },
+          { hour: '6p', bpm: 78 }, { hour: '8p', bpm: 67 }
+        ],
+        interventions: [
+          {
+            title: '1. Progressive Daily Step Target (2,000 steps/day)',
+            detail: 'Set daily step target at 2,000 steps/day (+1,000 steps above 1,000-step baseline) and progress gradually toward 7,000–8,000 daily steps.'
+          },
+          {
+            title: '2. Daily Brisk Walking (15–30 mins at >=40 steps/min)',
+            detail: 'Introduce 15–30 minutes of purposeful brisk walking (>=40 steps/min) each day to increase walking speed and peak 30-minute cadence.'
+          },
+          {
+            title: '3. Afternoon 3:00 PM Movement Prompt',
+            detail: 'Maintain consistent daily step counts across consecutive days and prompt a 5-minute walk at 3:00 PM to break up the 1:00–3:00 PM sedentary window.'
+          }
+        ]
+      },
+      {
+        id: 'saraswathi-nair',
+        name: 'Mdm Saraswathi Nair',
+        initials: 'SN',
+        code: '#NS-2055',
+        age: 70,
+        condition: 'MCI',
+        block: 'Blk 162 Mei Ling Street, Queenstown',
+        status: 'ontrack',
+        attentionType: null,
+        attentionTitle: null,
+        attentionDetail: 'Consistent daily rhythm and brisk walking cadence (82 steps/min peak; 3,320 7-day step average).',
+        todaySteps: 3450,
+        avg7DaySteps: 3320,
+        baselineSteps: 3000,
+        goalSteps: 4000,
+        peakSpeed: 82,
+        lastSleepHrs: 7.4,
+        baselineSleepHrs: 7.2,
+        sleepEfficiency: '91%',
+        restingHR: 65,
+        peakHR: 110,
+        weeklySteps: [
+          { day: 'Mon', steps: 3180, isToday: false },
+          { day: 'Tue', steps: 3290, isToday: false },
+          { day: 'Wed', steps: 3410, isToday: false },
+          { day: 'Thu', steps: 3250, isToday: false },
+          { day: 'Fri', steps: 3390, isToday: false },
+          { day: 'Sat', steps: 3270, isToday: false },
+          { day: 'Today', steps: 3450, isToday: true }
+        ],
+        hourlySpeed: [
+          { hour: '6a', speed: 35 }, { hour: '7a', speed: 64 }, { hour: '8a', speed: 82 },
+          { hour: '9a', speed: 68 }, { hour: '10a', speed: 50 }, { hour: '11a', speed: 44 },
+          { hour: '12p', speed: 48 }, { hour: '1p', speed: 26 }, { hour: '2p', speed: 24 },
+          { hour: '3p', speed: 52 }, { hour: '4p', speed: 66 }, { hour: '5p', speed: 74 },
+          { hour: '6p', speed: 52 }, { hour: '7p', speed: 36 }, { hour: '8p', speed: 24 }
+        ],
+        hourlySteps: [
+          { hour: '6a', steps: 120, quiet: false }, { hour: '7a', steps: 420, quiet: false },
+          { hour: '8a', steps: 610, quiet: false }, { hour: '9a', steps: 460, quiet: false },
+          { hour: '10a', steps: 290, quiet: false }, { hour: '11a', steps: 230, quiet: false },
+          { hour: '12p', steps: 250, quiet: false }, { hour: '1p', steps: 80, quiet: false },
+          { hour: '2p', steps: 70, quiet: false }, { hour: '3p', steps: 260, quiet: false },
+          { hour: '4p', steps: 360, quiet: false }, { hour: '5p', steps: 300, quiet: false },
+          { hour: '6p', steps: 0, quiet: false }, { hour: '7p', steps: 0, quiet: false },
+          { hour: '8p', steps: 0, quiet: false }
+        ],
+        weeklySleep: [
+          { day: 'Mon', hrs: 7.2 }, { day: 'Tue', hrs: 7.4 }, { day: 'Wed', hrs: 7.3 },
+          { day: 'Thu', hrs: 7.5 }, { day: 'Fri', hrs: 7.1 }, { day: 'Sat', hrs: 7.6 },
+          { day: 'Last', hrs: 7.4 }
+        ],
+        hourlyHR: [
+          { hour: '6a', bpm: 62 }, { hour: '8a', bpm: 110 }, { hour: '10a', bpm: 78 },
+          { hour: '12p', bpm: 74 }, { hour: '2p', bpm: 66 }, { hour: '4p', bpm: 98 },
+          { hour: '6p', bpm: 76 }, { hour: '8p', bpm: 65 }
+        ],
+        interventions: [
+          {
+            title: '1. Progressive Step Target (4,000 steps/day)',
+            detail: 'Maintain 3,300+ daily average and progress toward 4,000 steps/day.'
+          },
+          {
+            title: '2. Sustain Brisk Walking Cadence (82 steps/min)',
+            detail: 'Continue twice-weekly Gym Tonic and morning brisk walks at Queenstown ActiveSG.'
+          }
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 6. ROLE & TAB NAVIGATION CONTROLLERS
+    // -------------------------------------------------------------------------
+
+    function selectPartnerPatient(patientId) {
+      state.selectedPartnerPatientId = patientId;
+      renderPhoneApp();
+      const scroller = document.getElementById('phoneScreenContent');
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function updateRoleHeaderButtons() {
+      const badgeText = document.getElementById('inPhoneRoleText');
+      const badgeBox = document.getElementById('inPhoneRoleBadge');
+      badgeText.textContent = 'Community Care Partner';
+      badgeBox.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1';
+    }
+
+    function toggle3pmReminder() {
+      state.reminder3pmActive = !state.reminder3pmActive;
+      renderPhoneApp();
+      showPhoneToast(
+        '3:00 PM Movement Reminder',
+        state.reminder3pmActive ? 'Afternoon 3:00 PM walk reminder is active.' : 'Afternoon 3:00 PM walk reminder paused.'
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. IN-PHONE MODALS (ARTICLES & PROGRAMME WEBSITE PREVIEW)
+    // -------------------------------------------------------------------------
+
+    function closePhoneModal() {
+      document.getElementById('phoneModal').classList.add('hidden');
+    }
+
+    function openOnboardingScreen() {
+      document.getElementById('onboardingOverlay').classList.remove('hidden');
+      setOnboardingSlide('guidelines');
+    }
+
+    function closeOnboardingScreen() {
+      document.getElementById('onboardingOverlay').classList.add('hidden');
+    }
+
+    function setOnboardingSlide(slide) {
+      const splash = document.getElementById('slideSplashContent');
+      const guide = document.getElementById('slideGuidelinesContent');
+      const btnSplash = document.getElementById('btnSlideSplash');
+      const btnGuide = document.getElementById('btnSlideGuidelines');
+
+      if (slide === 'splash') {
+        splash.classList.remove('hidden');
+        guide.classList.add('hidden');
+        btnSplash.className = 'px-2 py-0.5 rounded font-semibold bg-neuro-orange text-white';
+        btnGuide.className = 'px-2 py-0.5 rounded font-semibold text-neuro-muted hover:text-neuro-ink';
+      } else {
+        splash.classList.add('hidden');
+        guide.classList.remove('hidden');
+        btnGuide.className = 'px-2 py-0.5 rounded font-semibold bg-neuro-orange text-white';
+        btnSplash.className = 'px-2 py-0.5 rounded font-semibold text-neuro-muted hover:text-neuro-ink';
+      }
+    }
+
+    let toastTimer = null;
+
+    function showPhoneToast(title, body) {
+      const toast = document.getElementById('phoneToast');
+      document.getElementById('phoneToastTitle').textContent = title;
+      document.getElementById('phoneToastBody').textContent = body;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hidePhoneToast, 3400);
+    }
+
+    function hidePhoneToast() {
+      document.getElementById('phoneToast').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. SHARED HEALTH METRIC CHARTS (SUPPORTS JOHN TAN OR ANY PARTNER PATIENT)
+    // -------------------------------------------------------------------------
+
+    function renderDailyStepsCard(customPatient) {
+      const weeklySteps = customPatient ? customPatient.weeklySteps : state.weeklySteps;
+      const goalSteps = customPatient ? customPatient.goalSteps : state.goalSteps;
+      const todaySteps = customPatient ? customPatient.todaySteps : state.todaySteps;
+      const maxVal = Math.max(goalSteps + 300, ...weeklySteps.map(d => d.steps));
+      const chartH = 96;
+      const goalY = chartH - Math.round((goalSteps / maxVal) * chartH);
+      const stepsNeeded = Math.max(0, goalSteps - todaySteps);
+      const goalLabelShort = `${(goalSteps / 1000).toFixed(goalSteps % 1000 === 0 ? 0 : 1)}k`;
+
+      const isStepsAlert = customPatient && customPatient.attentionType === 'steps';
+
+      const barsSvg = weeklySteps.map((d, i) => {
+        const barH = Math.max(8, Math.round((d.steps / maxVal) * chartH));
+        const y = chartH - barH;
+        const fill = isStepsAlert
+          ? (d.isToday ? '#DC2626' : '#FCA5A5')
+          : (d.isToday ? '#E07A53' : '#F2C0AC');
+        const textFill = isStepsAlert
+          ? (d.isToday ? '#B91C1C' : '#68635F')
+          : (d.isToday ? '#D96B43' : '#68635F');
+        return `
+          <g transform="translate(${16 + i * 41}, 0)">
+            <rect x="0" y="${y}" width="22" height="${barH}" rx="5" fill="${fill}" />
+            <text x="11" y="${Math.max(10, y - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${textFill}">${d.steps}</text>
+            <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.5" font-weight="${d.isToday ? '800' : '500'}" fill="${d.isToday ? '#1E1E1E' : '#68635F'}">${d.day}</text>
+          </g>
+        `;
+      }).join('');
+
+      let footerMessage = '';
+      if (customPatient) {
+        footerMessage = isStepsAlert
+          ? `<span class="text-red-600 font-semibold">7-day average: ${customPatient.avg7DaySteps.toLocaleString()} steps/day (Baseline: ${customPatient.baselineSteps.toLocaleString()} steps/day)</span>`
+          : `${customPatient.name} needs <strong>${stepsNeeded.toLocaleString()} more steps</strong> today to reach the ${goalLabelShort} goal.`;
+      } else if (state.role === 'patient') {
+        footerMessage = `You only need <strong>${stepsNeeded.toLocaleString()} more steps</strong> today to reach your 2k goal!`;
+      } else {
+        footerMessage = `John only needs <strong>${stepsNeeded.toLocaleString()} more steps</strong> today to reach his 2k goal!`;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Daily Steps</h3>
+              <p class="text-[10.5px] text-neuro-muted">7-day step count (Mon – Today)</p>
+            </div>
+            <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-neuro-blush text-neuro-deepOrange border border-neuro-orange/30">
+              Current Goal: ${goalLabelShort}
+            </span>
+          </div>
+
+          <svg viewBox="0 0 305 114" class="w-full h-28 overflow-visible">
+            <line x1="8" y1="${goalY}" x2="298" y2="${goalY}" stroke="#E07A53" stroke-width="1.4" stroke-dasharray="4 3" />
+            <rect x="216" y="${goalY - 12}" width="80" height="11" rx="3" fill="#FDF5F2" />
+            <text x="256" y="${goalY - 4}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#D96B43">Goal: ${goalSteps.toLocaleString()}</text>
+            <line x1="8" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            ${barsSvg}
+          </svg>
+
+          <p class="text-[11px] text-neuro-ink pt-0.5">
+            ${footerMessage}
+          </p>
+        </div>
+      `;
+    }
+
+    function renderWalkingSpeedCard(customPatient) {
+      const hourlySpeed = customPatient ? customPatient.hourlySpeed : state.hourlySpeed;
+      const peakSpeed = customPatient ? customPatient.peakSpeed : state.peakSpeed;
+      const maxSpeed = 90;
+      const chartH = 94;
+      const leftPad = 24;
+      const stepX = 19.2;
+      const purposefulY = chartH - Math.round((40 / maxSpeed) * chartH);
+
+      const points = hourlySpeed.map((slot, idx) => {
+        const x = leftPad + idx * stepX;
+        const y = chartH - Math.round((slot.speed / maxSpeed) * chartH);
+        return { x, y, speed: slot.speed, hour: slot.hour };
+      });
+
+      const polylinePoints = points.map(p => `${p.x},${p.y}`).join(' ');
+      const areaPoints = `${points[0].x},${chartH} ${polylinePoints} ${points[points.length - 1].x},${chartH}`;
+
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Walking Speed Across the Day</h3>
+              <p class="text-[10.5px] text-neuro-muted">Walking speed (steps/min) from 6 AM to 8 PM</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neuro-amberLight text-amber-800 border border-amber-300">
+              Peak: ${peakSpeed} steps/min
+            </span>
+          </div>
+
+          <svg viewBox="0 0 305 112" class="w-full h-28 overflow-visible">
+            <defs>
+              <linearGradient id="speedAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E07A53" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#E07A53" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+
+            <line x1="20" y1="${purposefulY}" x2="298" y2="${purposefulY}" stroke="#2E7D6B" stroke-width="1.2" stroke-dasharray="3 3" />
+            <text x="296" y="${purposefulY - 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#2E7D6B">Purposeful Pace (40 steps/min)</text>
+            <text x="16" y="${purposefulY + 3}" text-anchor="end" font-size="7.5" fill="#2E7D6B">40</text>
+            <text x="16" y="12" text-anchor="end" font-size="7.5" fill="#9CA3AF">80</text>
+            <text x="16" y="${chartH}" text-anchor="end" font-size="7.5" fill="#9CA3AF">0</text>
+
+            <line x1="20" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            <polygon points="${areaPoints}" fill="url(#speedAreaGrad)" />
+            <polyline fill="none" stroke="#E07A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+
+            ${points.map((p, i) => `
+              <g>
+                <circle cx="${p.x}" cy="${p.y}" r="${p.speed === peakSpeed ? 3.5 : 2.2}" fill="${p.speed >= 40 ? '#D96B43' : '#9CA3AF'}" />
+                ${p.speed === peakSpeed ? `<text x="${p.x}" y="${p.y - 5}" text-anchor="middle" font-size="8" font-weight="800" fill="#D96B43">${peakSpeed} (8 AM)</text>` : ''}
+                ${i % 2 === 0 ? `<text x="${p.x}" y="${chartH + 11}" text-anchor="middle" font-size="7.8" fill="#68635F">${p.hour}</text>` : ''}
+              </g>
+            `).join('')}
+          </svg>
+
+          <p class="text-[11px] text-neuro-muted">
+            Tip: Add a 15-minute brisk walk (at least 40 steps/min) during morning or evening outings.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderStepsAcrossDayCard(customPatient) {
+      const hourlySteps = customPatient ? customPatient.hourlySteps : state.hourlySteps;
+      const maxSteps = Math.max(300, ...hourlySteps.map(s => s.steps));
+      const chartH = 90;
+      const leftPad = 20;
+      const stepX = 19.2;
+
+      const barsSvg = hourlySteps.map((slot, idx) => {
+        const x = leftPad + idx * stepX;
+        const barH = slot.steps > 0 ? Math.max(5, Math.round((slot.steps / maxSteps) * chartH)) : 2;
+        const y = chartH - barH;
+        const fill = slot.quiet ? '#EF4444' : (slot.steps >= 180 ? '#E07A53' : '#2E7D6B');
+        return `
+          <g>
+            <rect x="${x - 5}" y="${y}" width="10" height="${barH}" rx="2.5" fill="${slot.steps === 0 ? '#E5E7EB' : fill}" />
+            ${idx % 2 === 0 ? `<text x="${x}" y="${chartH + 11}" text-anchor="middle" font-size="7.8" fill="${slot.quiet ? '#DC2626' : '#68635F'}">${slot.hour}</text>` : ''}
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Steps Across the Day</h3>
+              <p class="text-[10.5px] text-neuro-muted">Hourly steps (6 AM – 8 PM) • Sedentary window: 1–3 PM</p>
+            </div>
+            <button onclick="toggle3pmReminder()" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border transition ${state.reminder3pmActive ? 'bg-neuro-tealLight text-neuro-teal border-neuro-teal/30' : 'bg-gray-100 text-gray-500 border-gray-300'}">
+              3:00 PM Reminder: ${state.reminder3pmActive ? 'ON' : 'OFF'}
+            </button>
+          </div>
+
+          <svg viewBox="0 0 305 106" class="w-full h-26 overflow-visible">
+            <rect x="146" y="5" width="34" height="${chartH - 5}" rx="4" fill="#FEE2E2" opacity="0.6" />
+            <text x="163" y="14" text-anchor="middle" font-size="7" font-weight="700" fill="#DC2626">1–3 PM Quiet</text>
+
+            <line x1="12" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            ${barsSvg}
+          </svg>
+
+          <p class="text-[11px] text-neuro-muted">
+            Consistent morning activity detected. A 3:00 PM movement reminder helps break up afternoon sitting time.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderSleepCardForPartner(p) {
+      const maxHrs = 9.0;
+      const chartH = 88;
+      const baseLineY = chartH - Math.round((p.baselineSleepHrs / maxHrs) * chartH);
+      const isSleepAlert = p.attentionType === 'sleep';
+
+      const barsSvg = p.weeklySleep.map((d, i) => {
+        const barH = Math.max(8, Math.round((d.hrs / maxHrs) * chartH));
+        const y = chartH - barH;
+        const isLow = d.hrs < p.baselineSleepHrs - 1.0;
+        const fill = isLow ? '#DC2626' : '#2E7D6B';
+        return `
+          <g transform="translate(${16 + i * 41}, 0)">
+            <rect x="0" y="${y}" width="22" height="${barH}" rx="5" fill="${fill}" />
+            <text x="11" y="${Math.max(10, y - 4)}" text-anchor="middle" font-size="8" font-weight="700" fill="${isLow ? '#B91C1C' : '#2E7D6B'}">${d.hrs}h</text>
+            <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.2" fill="#68635F">${d.day}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Sleep Duration &amp; Nightly Trend</h3>
+              <p class="text-[10.5px] text-neuro-muted">Last 7 nights • Efficiency: ${p.sleepEfficiency}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neuro-canvas border border-neuro-border ${isSleepAlert ? 'text-red-600' : 'text-neuro-teal'}">
+              Last Night: ${p.lastSleepHrs} hrs
+            </span>
+          </div>
+
+          <svg viewBox="0 0 305 108" class="w-full h-26 overflow-visible">
+            <line x1="8" y1="${baseLineY}" x2="298" y2="${baseLineY}" stroke="#2E7D6B" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="296" y="${baseLineY - 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#2E7D6B">Baseline: ${p.baselineSleepHrs}h</text>
+            <line x1="8" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            ${barsSvg}
+          </svg>
+
+          <p class="text-[11px] ${isSleepAlert ? 'text-red-600 font-semibold' : 'text-neuro-muted'}">
+            ${isSleepAlert
+              ? `Sleep duration is ${(p.baselineSleepHrs - p.lastSleepHrs).toFixed(1)} hrs below ${p.baselineSleepHrs} hr baseline.`
+              : `Nightly sleep duration is stable near ${p.baselineSleepHrs} hr baseline.`}
+          </p>
+        </div>
+      `;
+    }
+
+    function renderHeartRateCardForPartner(p) {
+      const maxBpm = 125;
+      const minBpm = 50;
+      const chartH = 84;
+      const leftPad = 24;
+      const stepX = 36;
+
+      const points = p.hourlyHR.map((slot, idx) => {
+        const x = leftPad + idx * stepX;
+        const y = chartH - Math.round(((slot.bpm - minBpm) / (maxBpm - minBpm)) * chartH);
+        return { x, y, bpm: slot.bpm, hour: slot.hour };
+      });
+      const poly = points.map(pt => `${pt.x},${pt.y}`).join(' ');
+
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Heart Rate &amp; Resting HR</h3>
+              <p class="text-[10.5px] text-neuro-muted">Resting HR: ${p.restingHR} bpm • Peak Walking HR: ${p.peakHR} bpm</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neuro-blush text-neuro-deepOrange border border-neuro-orange/30">
+              ${p.restingHR} bpm RHR
+            </span>
+          </div>
+
+          <svg viewBox="0 0 305 102" class="w-full h-24 overflow-visible">
+            <line x1="18" y1="${chartH}" x2="294" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            <polyline fill="none" stroke="#E07A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+            ${points.map(pt => `
+              <g>
+                <circle cx="${pt.x}" cy="${pt.y}" r="2.8" fill="#D96B43" />
+                <text x="${pt.x}" y="${pt.y - 5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#68635F">${pt.bpm}</text>
+                <text x="${pt.x}" y="${chartH + 11}" text-anchor="middle" font-size="7.8" fill="#68635F">${pt.hour}</text>
+              </g>
+            `).join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. VIEW 1: PATIENT VIEW SCREENS (JOHN TAN)
+    // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // 10. VIEW 2: CAREGIVER VIEW (SARAH TAN — NO QUOTE, CAREGIVER ARTICLES & PROFILE)
+    // -------------------------------------------------------------------------
+
+    // -------------------------------------------------------------------------
+    // 11. VIEW 3: COMMUNITY CARE PARTNER DASHBOARD & CLICKABLE PATIENT DETAIL
+    // -------------------------------------------------------------------------
+
+    function renderPartnerDashboard() {
+      const filteredPatients = PARTNER_PATIENTS.filter(p => {
+        if (state.partnerFilter === 'all') return true;
+        return p.status === state.partnerFilter;
+      });
+
+      return `
+        <div class="space-y-3 animate-screen">
+          <!-- Cohort Header -->
+          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-neuro-teal">Queenstown Active Ageing Hub</span>
+              <h2 class="font-display font-extrabold text-sm text-neuro-ink mt-0.5">Assigned Senior Cohort (4)</h2>
+              <p class="text-[10.5px] text-neuro-muted">Tap any senior to view full metrics &amp; interventions</p>
+            </div>
+          </div>
+
+          <!-- Filter Pills (No emojis) -->
+          <div class="flex items-center gap-1.5 text-[10.5px]">
+            <button onclick="state.partnerFilter='all'; renderPhoneApp();"
+              class="px-2.5 py-1 rounded-lg font-semibold transition ${state.partnerFilter === 'all' ? 'bg-neuro-orange text-white shadow-sm' : 'bg-white text-neuro-muted border border-neuro-border'}">
+              All Patients (4)
+            </button>
+            <button onclick="state.partnerFilter='attention'; renderPhoneApp();"
+              class="px-2.5 py-1 rounded-lg font-semibold transition flex items-center gap-1 ${state.partnerFilter === 'attention' ? 'bg-red-600 text-white shadow-sm' : 'bg-white text-red-700 border border-red-200'}">
+              <i class="fa-solid fa-triangle-exclamation text-[10px]"></i>
+              <span>Attention (2)</span>
+            </button>
+            <button onclick="state.partnerFilter='ontrack'; renderPhoneApp();"
+              class="px-2.5 py-1 rounded-lg font-semibold transition ${state.partnerFilter === 'ontrack' ? 'bg-neuro-teal text-white shadow-sm' : 'bg-white text-neuro-muted border border-neuro-border'}">
+              On Track (2)
+            </button>
+          </div>
+
+          <!-- Patient Cohort Cards -->
+          <div class="space-y-2.5">
+            ${filteredPatients.map(p => {
+              const isAttention = p.status === 'attention';
+              const stepsFlag = p.attentionType === 'steps';
+              const sleepFlag = p.attentionType === 'sleep';
+
+              return `
+                <div onclick="selectPartnerPatient('${p.id}')"
+                     class="bg-white rounded-2xl overflow-hidden border transition cursor-pointer shadow-sm ${isAttention ? 'border-red-500 ring-1 ring-red-500/20 hover:border-red-600' : 'border-neuro-border hover:border-neuro-orange'}">
+
+                  ${isAttention ? `
+                    <!-- Keep .attention-banner style with ONLY the symbol and title -->
+                    <div class="attention-banner px-3 py-2 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-wide uppercase">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>${p.attentionTitle}</span>
+                      </div>
+                      <span class="text-[9.5px] font-bold bg-white/20 px-2 py-0.5 rounded-full shrink-0">Review →</span>
+                    </div>
+                  ` : ''}
+
+                  <div class="p-3 space-y-2">
+                    <!-- Patient Details Row -->
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl font-display font-extrabold text-xs flex items-center justify-center text-white ${isAttention ? 'bg-red-600' : 'bg-neuro-orange'}">
+                          ${p.initials}
+                        </div>
+                        <div>
+                          <div class="flex items-center gap-1.5">
+                            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">${p.name}</h3>
+                            <span class="text-[9.5px] font-semibold text-neuro-muted">${p.code}</span>
+                          </div>
+                          <p class="text-[10.5px] text-neuro-muted">Age ${p.age} • ${p.condition} • ${p.block}</p>
+                        </div>
+                      </div>
+                      ${!isAttention ? `
+                        <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          On Track
+                        </span>
+                      ` : ''}
+                    </div>
+
+                    <!-- Below-Baseline Details Under Patient Details (Red Words, Not Red Rectangle) -->
+                    <p class="text-[11px] leading-snug ${isAttention ? 'text-red-600 font-semibold' : 'text-neuro-muted'}">
+                      ${p.attentionDetail}
+                    </p>
+
+                    <!-- 3 Metric Summary Boxes (Standard neutral box background; red words if below baseline) -->
+                    <div class="grid grid-cols-3 gap-1.5 text-center pt-0.5">
+                      <div class="p-1.5 rounded-xl bg-neuro-canvas border border-neuro-border">
+                        <div class="text-[9.5px] font-semibold ${stepsFlag ? 'text-red-600' : 'text-neuro-muted'}">7-Day Steps</div>
+                        <div class="font-display font-extrabold text-xs ${stepsFlag ? 'text-red-600' : 'text-neuro-ink'}">${p.avg7DaySteps.toLocaleString()}</div>
+                        <div class="text-[9px] ${stepsFlag ? 'text-red-600 font-semibold' : 'text-neuro-muted'}">Base: ${p.baselineSteps.toLocaleString()}</div>
+                      </div>
+                      <div class="p-1.5 rounded-xl bg-neuro-canvas border border-neuro-border">
+                        <div class="text-[9.5px] font-semibold ${sleepFlag ? 'text-red-600' : 'text-neuro-muted'}">Sleep</div>
+                        <div class="font-display font-extrabold text-xs ${sleepFlag ? 'text-red-600' : 'text-neuro-ink'}">${p.lastSleepHrs} hrs</div>
+                        <div class="text-[9px] ${sleepFlag ? 'text-red-600 font-semibold' : 'text-neuro-muted'}">Base: ${p.baselineSleepHrs}h</div>
+                      </div>
+                      <div class="p-1.5 rounded-xl bg-neuro-canvas border border-neuro-border">
+                        <div class="text-[9.5px] font-semibold text-neuro-muted">Resting HR</div>
+                        <div class="font-display font-extrabold text-xs text-neuro-ink">${p.restingHR} bpm</div>
+                        <div class="text-[9px] text-neuro-muted">Peak: ${p.peakHR}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPartnerPatientDetail(p) {
+      const isAttention = p.status === 'attention';
+      const goalShort = `${(p.goalSteps / 1000).toFixed(p.goalSteps % 1000 === 0 ? 0 : 1)}k`;
+
+      return `
+        <div class="space-y-3 animate-screen">
+          <!-- Back to Cohort Dashboard Button -->
+          <button onclick="selectPartnerPatient(null)"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-neuro-border text-xs font-bold text-neuro-orange hover:text-neuro-darkOrange shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Patient Dashboard</span>
+          </button>
+
+          <!-- Patient Header Card (With Attention Banner on Top if Flagged, and Red Words Under Patient Details) -->
+          <div class="bg-white rounded-2xl overflow-hidden border ${isAttention ? 'border-red-500' : 'border-neuro-border'} shadow-sm">
+            ${isAttention ? `
+              <div class="attention-banner px-3 py-2 flex items-center gap-1.5 text-[10.5px] font-extrabold tracking-wide uppercase">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>${p.attentionTitle}</span>
+              </div>
+            ` : ''}
+
+            <div class="p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-neuro-teal">Patient Activity &amp; Biometrics</span>
+                  <h2 class="font-display font-extrabold text-sm text-neuro-ink mt-0.5">${p.name} • ${p.code}</h2>
+                  <p class="text-[11px] text-neuro-muted">Age ${p.age} • ${p.condition} • Baseline: ${p.baselineSteps.toLocaleString()} steps/day</p>
+                </div>
+                <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-neuro-blush text-neuro-deepOrange border border-neuro-orange/30 shrink-0">
+                  Current Goal: ${goalShort}
+                </span>
+              </div>
+
+              <p class="text-[11px] leading-snug ${isAttention ? 'text-red-600 font-semibold' : 'text-neuro-muted'}">
+                ${p.attentionDetail}
+              </p>
+            </div>
+          </div>
+
+          <!-- 5 Specific Patient Metrics Graphs: Steps, Speed, Regularity, Sleep, Heart Rate -->
+          ${renderDailyStepsCard(p)}
+          ${renderWalkingSpeedCard(p)}
+          ${renderStepsAcrossDayCard(p)}
+          ${renderSleepCardForPartner(p)}
+          ${renderHeartRateCardForPartner(p)}
+
+          <!-- Recommended Interventions for Patient -->
+          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">
+              Recommended Interventions for Patient
+            </h3>
+            <div class="space-y-2 text-[11px] text-neuro-ink">
+              ${p.interventions.map(intv => `
+                <div class="p-2.5 rounded-xl bg-neuro-canvas border border-neuro-border space-y-0.5">
+                  <div class="font-bold text-neuro-ink">${intv.title}</div>
+                  <p class="text-neuro-muted leading-snug">${intv.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCommunityCarePartnerView() {
+      if (state.selectedPartnerPatientId) {
+        const patient = PARTNER_PATIENTS.find(p => p.id === state.selectedPartnerPatientId);
+        if (patient) return renderPartnerPatientDetail(patient);
+      }
+      return renderPartnerDashboard();
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. BOTTOM NAVIGATION & MASTER RENDERER
+    // -------------------------------------------------------------------------
+
+    function renderBottomNav() {
+      const nav = document.getElementById('phoneBottomNav');
+      nav.innerHTML = `
+        <button onclick="selectPartnerPatient(null)"
+                class="py-1 px-3 text-[11px] font-bold text-neuro-teal flex items-center gap-1.5">
+          <i class="fa-solid fa-users-viewfinder"></i>
+          <span>${state.selectedPartnerPatientId ? '← Back to Cohort Dashboard (4 Patients)' : 'Community Care Partner Cohort Dashboard'}</span>
+        </button>
+      `;
+    }
+
+    function renderPhoneApp() {
+      const container = document.getElementById('phoneScreenContent');
+      renderBottomNav();
+      container.innerHTML = renderCommunityCarePartnerView();
+    }
+
+    window.onload = function () {
+      updateRoleHeaderButtons();
+      renderPhoneApp();
+    };
+  </script>
+</body>
+</html>
