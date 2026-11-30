@@ -393,6 +393,17 @@
         { hour: '8p',  speed: 18 }
       ],
 
+      // Fastest walking speed (steps/min) each day this week
+      weeklyPeakSpeed: [
+        { day: 'Mon',   speed: 62, isToday: false },
+        { day: 'Tue',   speed: 66, isToday: false },
+        { day: 'Wed',   speed: 58, isToday: false },
+        { day: 'Thu',   speed: 72, isToday: false },
+        { day: 'Fri',   speed: 64, isToday: false },
+        { day: 'Sat',   speed: 68, isToday: false },
+        { day: 'Today', speed: 70, isToday: true }
+      ],
+
       // Steps Across the Day by Hour (6 AM to 8 PM)
       hourlySteps: [
         { hour: '6a',  steps: 40,  quiet: false },
@@ -2426,7 +2437,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Daily Steps</h3>
-              <p class="text-[10.5px] text-neuro-muted">7-day step count (Mon – Today)</p>
+              <p class="text-[10.5px] text-neuro-muted">This week (Mon – Today)</p>
             </div>
             <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-neuro-blush text-neuro-deepOrange border border-neuro-orange/30">
               Current Goal: ${goalLabelShort}
@@ -2471,7 +2482,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Walking Speed Across the Day</h3>
-              <p class="text-[10.5px] text-neuro-muted">Walking speed (steps/min) from 6 AM to 8 PM</p>
+              <p class="text-[10.5px] text-neuro-muted">Today, hour by hour (6 AM – 8 PM)</p>
             </div>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neuro-amberLight text-amber-800 border border-amber-300">
               Peak: ${peakSpeed} steps/min
@@ -2537,7 +2548,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Steps Across the Day</h3>
-              <p class="text-[10.5px] text-neuro-muted">Hourly steps (6 AM – 8 PM) • Sedentary window: 1–3 PM</p>
+              <p class="text-[10.5px] text-neuro-muted">Today, hour by hour • Quiet time: 1–3 PM</p>
             </div>
             <button onclick="toggle3pmReminder()" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border transition ${state.reminder3pmActive ? 'bg-neuro-tealLight text-neuro-teal border-neuro-teal/30' : 'bg-gray-100 text-gray-500 border-gray-300'}">
               3:00 PM Reminder: ${state.reminder3pmActive ? 'ON' : 'OFF'}
@@ -4189,8 +4200,8 @@
 
     const metricCardDefs = [
       { id: 'daily-steps',      metric: 'steps', title: 'Daily Steps',          icon: 'fa-shoe-prints',  keywords: 'Daily Steps step count total steps goal 2k 2,000 walk walking 7-day week activity', render: () => renderDailyStepsCard() },
-      { id: 'walking-speed',    metric: 'steps', title: 'Walking Speed',        icon: 'fa-gauge-high',   keywords: 'Walking Speed Across the Day pace cadence brisk walk walking purposeful peak steps per minute steps/min intensity activity', render: () => renderWalkingSpeedCard() },
-      { id: 'steps-day',        metric: 'steps', title: 'Steps Across the Day', icon: 'fa-clock',        keywords: 'Steps Across the Day hourly steps sedentary sitting quiet afternoon movement 3:00 PM 3pm reminder routine activity', render: () => renderStepsAcrossDayCard() },
+      { id: 'walking-speed',    metric: 'steps', title: 'Walking Speed',        icon: 'fa-gauge-high',   keywords: 'Walking Speed Across the Day pace cadence brisk walk walking purposeful peak steps per minute steps/min intensity activity', render: () => renderWeeklySpeedCard() + renderWalkingSpeedCard() },
+      { id: 'steps-day',        metric: 'steps', title: 'Steps Across the Day', icon: 'fa-clock',        keywords: 'Steps Across the Day hourly steps sedentary sitting quiet afternoon movement 3:00 PM 3pm reminder routine activity', render: () => renderWeeklyActivityCard() + renderStepsAcrossDayCard() },
       { id: 'sleep-efficiency', metric: 'sleep', title: 'Sleep Efficiency',     icon: 'fa-bed',          keywords: 'Sleep Efficiency time in bed time asleep sleep quality 86% optimal rest', render: () => renderSleepEfficiencyCard() },
       { id: 'sleep-regularity', metric: 'sleep', title: 'Sleep Regularity',     icon: 'fa-calendar-check', keywords: 'Sleep Regularity bedtime bed time wake up wake-up schedule routine consistency SRI regularity index 10:30 PM reminder rest', render: () => renderSleepRegularityCard() },
       { id: 'sleep-disruption', metric: 'sleep', title: 'Sleep Disruption',     icon: 'fa-eye',          keywords: 'Sleep Disruption WASO awake waking wake-ups night-time waking restless fragmentation broken sleep interruptions rest', render: () => renderSleepDisruptionCard() },
@@ -4225,6 +4236,193 @@
       return `${h12} ${suffix}`;
     }
 
+
+    // ---- Weekly views shown when a Steps card is opened ----
+    function renderWeeklySpeedCard() {
+      const days = state.weeklyPeakSpeed;
+      const maxVal = 90, chartH = 96, brisk = 40;
+      const yFor = v => chartH - Math.round((v / maxVal) * chartH);
+      const briskY = yFor(brisk);
+      const fastest = days.reduce((a, b) => (b.speed > a.speed ? b : a));
+      const briskDays = days.filter(d => d.speed >= brisk).length;
+      const barsSvg = days.map((d, i) => {
+        const y = yFor(d.speed);
+        return `
+          <g transform="translate(${24 + i * 39.5}, 0)">
+            <rect x="0" y="${y}" width="22" height="${chartH - y}" rx="5" fill="${d.isToday ? '#E07A53' : '#F2C0AC'}" />
+            <text x="11" y="${Math.max(10, y - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${d.isToday ? '#D96B43' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${d.speed}</text>
+            <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.5" font-weight="${d.isToday ? '800' : '500'}" fill="${d.isToday ? '#1E1E1E' : '#68635F'}">${d.day}</text>
+          </g>
+        `;
+      }).join('');
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Walking Speed This Week</h3>
+              <p class="text-[10.5px] text-neuro-muted">Fastest pace each day (steps/min)</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neuro-tealLight text-neuro-teal border border-neuro-teal/30 shrink-0">Brisk: ${brisk}+</span>
+          </div>
+          <svg viewBox="0 0 305 114" class="w-full h-28 overflow-visible">
+            <text x="16" y="7" text-anchor="end" font-size="7.5" fill="#9CA3AF">${maxVal}</text>
+            <text x="16" y="${briskY + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#2E7D6B">${brisk}</text>
+            <text x="16" y="${chartH}" text-anchor="end" font-size="7.5" fill="#9CA3AF">0</text>
+            <line x1="20" y1="${briskY}" x2="298" y2="${briskY}" stroke="#2E7D6B" stroke-width="1.2" stroke-dasharray="3 3" />
+            <line x1="20" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
+            ${barsSvg}
+          </svg>
+          <p class="text-[11px] text-neuro-ink pt-0.5">
+            You reached a brisk pace on <strong>${briskDays} of ${days.length} days</strong> this week. Your fastest was <strong>${fastest.speed} steps/min</strong> on ${fastest.isToday ? 'today' : fastest.day}.
+          </p>
+        </div>
+      `;
+    }
+
+    // Hourly steps for each day this week (sample data shaped like John's usual day; today is live)
+    const HOURLY_PROFILE = [35, 150, 255, 185, 95, 70, 85, 14, 10, 60, 100, 60, 45, 30, 15];
+    function weeklyHourlySteps() {
+      return state.weeklySteps.map((d, di) => {
+        if (d.isToday) return state.hourlySteps.map(h => h.steps);
+        const raw = HOURLY_PROFILE.map((v, hi) => v * (1 + ((((di * 7 + hi * 3) % 9) - 4) * 0.07)));
+        const sum = raw.reduce((a, b) => a + b, 0);
+        return raw.map(v => Math.round((v * d.steps) / sum));
+      });
+    }
+
+    function renderWeeklyActivityCard() {
+      const grid = weeklyHourlySteps();
+      const hours = state.hourlySteps.map(h => h.hour);
+      const left = 34, cellW = 17.4, cellH = 13, gap = 2, top = 14;
+      // Colour scale: steps in that hour
+      const SCALE = [
+        { max: 0,        colour: '#F3F4F6', label: '0' },
+        { max: 39,       colour: '#FDE7DD', label: '1–39' },
+        { max: 99,       colour: '#F6C3AD', label: '40–99' },
+        { max: 179,      colour: '#EE9A77', label: '100–179' },
+        { max: Infinity, colour: '#E07A53', label: '180+' }
+      ];
+      const colour = v => SCALE.find(b => v <= b.max).colour;
+      const quietCols = [7, 8];   // 1 PM and 2 PM
+      const quietDays = grid.filter(row => quietCols.every(c => row[c] < 30)).length;
+      const height = top + grid.length * (cellH + gap) + 14;
+      const cells = grid.map((row, r) => `
+        <text x="${left - 5}" y="${top + r * (cellH + gap) + cellH - 3}" text-anchor="end" font-size="8" font-weight="${state.weeklySteps[r].isToday ? '800' : '500'}" fill="${state.weeklySteps[r].isToday ? '#1E1E1E' : '#68635F'}">${state.weeklySteps[r].day}</text>
+        ${row.map((v, c) => `<rect x="${left + c * cellW}" y="${top + r * (cellH + gap)}" width="${cellW - gap}" height="${cellH}" rx="3" fill="${colour(v)}" />`).join('')}
+      `).join('');
+      const qx = left + quietCols[0] * cellW - 1.5;
+      const qw = quietCols.length * cellW + 1;
+      return `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+          <div>
+            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Activity This Week</h3>
+            <p class="text-[10.5px] text-neuro-muted">Steps in each hour, 6 AM – 8 PM (darker = more steps)</p>
+          </div>
+          <svg viewBox="0 0 305 ${height}" class="w-full overflow-visible">
+            <rect x="${qx}" y="${top - 3}" width="${qw}" height="${grid.length * (cellH + gap) + 4}" rx="4" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3 2" />
+            <text x="${qx + qw / 2}" y="${top - 6}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#DC2626">1–3 PM</text>
+            ${cells}
+            ${hours.map((h, c) => (c % 2 === 0 ? `<text x="${left + c * cellW + (cellW - gap) / 2}" y="${height - 2}" text-anchor="middle" font-size="7.6" fill="#68635F">${h}</text>` : '')).join('')}
+          </svg>
+          <div class="bg-neuro-canvas rounded-xl border border-neuro-border px-2.5 py-2 space-y-1">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">Steps in an hour</div>
+            <div class="grid grid-cols-5 gap-1">
+              ${SCALE.map(b => `
+                <div class="flex flex-col items-center gap-0.5">
+                  <span class="w-full h-3 rounded-[3px] border border-black/5" style="background:${b.colour}"></span>
+                  <span class="text-[9.5px] font-semibold text-neuro-ink whitespace-nowrap">${b.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <p class="text-[11px] text-neuro-ink">
+            1–3 PM was your quietest time on <strong>${quietDays} of ${grid.length} days</strong> this week. A short walk at 3:00 PM can break up long sitting.
+          </p>
+        </div>
+      `;
+    }
+
+    // ---- Simple daily picture for each summary card ----
+    function dailyBar(pct, fillClass, trackClass, markerPct, markerLabel, leftLabel, rightLabel) {
+      return `
+        <div class="space-y-1">
+          <div class="relative h-3 rounded-full ${trackClass}">
+            <div class="absolute inset-y-0 left-0 rounded-full ${fillClass}" style="width:${Math.max(3, Math.min(100, pct)).toFixed(1)}%"></div>
+            ${markerPct != null ? `<div class="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-neuro-ink/70" style="left:${Math.min(100, markerPct).toFixed(1)}%"></div>` : ''}
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-neuro-muted">
+            <span>${leftLabel}</span>
+            <span class="font-semibold">${rightLabel || markerLabel || ''}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyGraphic(id) {
+      const T = state.sleepTargets;
+      const last = state.weeklySleep[state.weeklySleep.length - 1];
+      if (id === 'daily-steps') {
+        const left = Math.max(0, state.goalSteps - state.todaySteps);
+        return dailyBar((state.todaySteps / state.goalSteps) * 100, 'bg-neuro-orange', 'bg-neuro-blush border border-neuro-orange/20', null, '',
+          left ? `${left.toLocaleString()} more to go` : 'Goal reached!', `Goal ${state.goalSteps.toLocaleString()}`);
+      }
+      if (id === 'walking-speed') {
+        const peak = state.hourlySpeed.reduce((a, b) => (b.speed > a.speed ? b : a));
+        const max = 90;
+        return `
+          <div class="space-y-1">
+            <div class="relative h-3 rounded-full bg-gray-100">
+              <div class="absolute inset-y-0 right-0 rounded-r-full bg-neuro-teal/25" style="left:${(40 / max) * 100}%"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-neuro-orange border-2 border-white shadow" style="left:${(peak.speed / max) * 100}%"></div>
+            </div>
+            <div class="relative h-3 text-[10px] text-neuro-muted">
+              <span class="absolute left-0">Slow</span>
+              <span class="absolute font-semibold text-neuro-teal" style="left:${(40 / max) * 100}%">Brisk 40+</span>
+            </div>
+          </div>
+        `;
+      }
+      if (id === 'steps-day') {
+        const slots = state.hourlySteps;
+        const max = Math.max(...slots.map(x => x.steps));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-end gap-[3px] h-10">
+              ${slots.map(x => `<div class="flex-1 rounded-sm ${x.quiet ? 'bg-red-400' : (x.steps ? 'bg-neuro-orange/80' : 'bg-gray-200')}" style="height:${x.steps ? Math.max(12, (x.steps / max) * 100) : 6}%"></div>`).join('')}
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-neuro-muted">
+              <span>6 AM</span><span class="text-red-500 font-semibold">1–3 PM quiet</span><span>8 PM</span>
+            </div>
+          </div>
+        `;
+      }
+      if (id === 'sleep-efficiency') {
+        const eff = sleepEfficiency(last);
+        return dailyBar(eff, 'bg-indigo-500', 'bg-indigo-50 border border-indigo-100', T.efficiency, `Goal ${T.efficiency}%`, '0%', `Goal ${T.efficiency}%`);
+      }
+      if (id === 'sleep-regularity') {
+        const startH = 21, endH = 32, span = endH - startH;
+        const pos = h => ((h - startH) / span) * 100;
+        return `
+          <div class="space-y-1">
+            <div class="relative h-3 rounded-full bg-indigo-50 border border-indigo-100">
+              <div class="absolute inset-y-0 rounded-full bg-indigo-500" style="left:${pos(last.bed).toFixed(1)}%; right:${(100 - pos(last.wake)).toFixed(1)}%"></div>
+              <div class="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-neuro-teal" style="left:${pos(state.usualBedtime).toFixed(1)}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-neuro-muted">
+              <span class="font-semibold text-neuro-teal flex items-center gap-1"><span class="inline-block w-0.5 h-2.5 rounded-full bg-neuro-teal"></span>Usual bedtime ${formatClock(state.usualBedtime)}</span>
+              <span>Woke ${formatClock(last.wake)}</span>
+            </div>
+          </div>
+        `;
+      }
+      if (id === 'sleep-disruption') {
+        const max = 90;
+        return dailyBar((last.wasoMin / max) * 100, 'bg-indigo-500', 'bg-indigo-50 border border-indigo-100', (T.waso / max) * 100, '', '0 min', `Target ${T.waso} min`);
+      }
+      return '';
+    }
+
     // ---- Broad summary for each metric ----
     function metricSummary(id) {
       const T = state.sleepTargets;
@@ -4245,7 +4443,7 @@
       if (id === 'walking-speed') {
         const peak = state.hourlySpeed.reduce((a, b) => (b.speed > a.speed ? b : a));
         return {
-          caption: 'Today', value: peak.speed, unit: 'steps/min at peak',
+          caption: 'Today', value: peak.speed, unit: `steps/min, fastest at ${hourNumToText(hourToNum(peak.hour))}`,
           sub: `Fastest around ${hourNumToText(hourToNum(peak.hour))} · brisk is 40+`,
           status: peak.speed >= 40 ? good('Brisk pace reached') : watch('Below brisk pace')
         };
@@ -4264,21 +4462,17 @@
       if (id === 'sleep-efficiency') {
         const eff = sleepEfficiency(last);
         return {
-          caption: 'Last night', value: `${eff}%`, unit: 'of time in bed asleep',
+          caption: 'Last night', value: `${eff}%`, unit: 'of time in bed spent asleep',
           sub: `Optimal is about ${T.efficiency}% · ${formatDuration(last.asleepMin)} asleep`,
           status: eff >= T.efficiency ? good('Optimal') : watch('Below optimal')
         };
       }
       if (id === 'sleep-regularity') {
-        const sri = state.sri;
-        const inRange = sri >= T.sriMin && sri <= T.sriMax;
-        let status = good('In healthy range');
-        if (sri < T.sriMin) status = watch(sri >= T.sriMin - 5 ? 'Just below range' : 'Below range');
-        else if (sri > T.sriMax) status = watch('Above range');
+        const lateMin = Math.round((last.bed - state.usualBedtime) * 60);
         return {
-          caption: 'Last 7 nights', value: sri, unit: '/ 100 regularity score',
-          sub: `Healthy range ${T.sriMin}–${T.sriMax} · last bedtime ${formatClock(last.bed)}`,
-          status
+          caption: 'Last night', value: formatClock(last.bed), unit: 'bedtime',
+          sub: `Usual bedtime ${formatClock(state.usualBedtime)}`,
+          status: lateMin > 15 ? watch(`${formatLateBy(lateMin)} late`) : good('Around usual time')
         };
       }
       if (id === 'mood-tracker') {
@@ -4295,7 +4489,7 @@
       // sleep-disruption
       const avg = Math.round(nights.reduce((sum, n) => sum + n.wasoMin, 0) / nights.length);
       return {
-        caption: 'Last night', value: last.wasoMin, unit: 'min awake at night',
+        caption: 'Last night', value: last.wasoMin, unit: 'min awake during the night',
         sub: `Target about ${T.waso} min · 7-night average ${avg} min`,
         status: last.wasoMin <= T.waso ? good('On target') : watch('Above target')
       };
@@ -4320,14 +4514,12 @@
             </div>
             <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${toneClass}">${sm.status.label}</span>
           </div>
-          <div class="min-w-0">
-            <div class="font-display font-extrabold text-xl text-neuro-ink leading-tight">
-              ${sm.value} <span class="text-[11px] font-semibold text-neuro-muted">${sm.unit}</span>
-            </div>
-            <div class="text-[11px] text-neuro-muted leading-snug mt-0.5">${sm.sub}</div>
+          <div class="font-display font-extrabold text-xl text-neuro-ink leading-tight">
+            ${sm.value} <span class="text-[11px] font-semibold text-neuro-muted">${sm.unit}</span>
           </div>
+          ${def.metric === 'mood' ? `<div class="text-[11px] text-neuro-muted leading-snug">${sm.sub}</div>` : renderDailyGraphic(def.id)}
           <div class="flex items-center justify-end gap-1 text-[10.5px] font-semibold text-neuro-orange">
-            See full data <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            ${def.metric === 'mood' ? 'Open mood tracker' : 'See this week'} <i class="fa-solid fa-chevron-right text-[9px]"></i>
           </div>
         </button>
       `;
@@ -4517,7 +4709,7 @@
                 <i class="fa-solid ${isSleep ? 'fa-moon text-indigo-700' : 'fa-shoe-prints text-neuro-deepOrange'} text-sm"></i>
                 ${isSleep ? 'Sleep' : 'Steps'}
               </h2>
-              <p class="text-[11px] text-neuro-muted">A quick look at your ${isSleep ? 'sleep' : 'steps'}. Tap a card to see the full data.</p>
+              <p class="text-[11px] text-neuro-muted">${isSleep ? 'How you slept last night' : 'How you are doing today'}. Tap a card to see your week.</p>
             </div>
             <div class="space-y-2.5">
               ${metricCardDefs.filter(d => d.metric === state.dataView).map(renderMetricSummaryCard).join('')}
