@@ -23,11 +23,11 @@
           },
           colors: {
             neuro: {
-              orange: '#E07A53',      // Primary button & active icon terracotta from screenshots
-              deepOrange: '#D96B43',  // Splash logo coral-orange from screenshots
-              darkOrange: '#C55A32',
-              blush: '#FDF5F2',       // Soft warm blush banner background
-              peach: '#F9EBE5',       // Soft tint container
+              orange: '#E17F3B',      // Primary button & active icon terracotta from screenshots
+              deepOrange: '#DA712B',  // Splash logo coral-orange from screenshots
+              darkOrange: '#B76329',
+              blush: '#FDF6F2',       // Soft warm blush banner background
+              peach: '#FAEEE4',       // Soft tint container
               border: '#EFECE9',      // Warm gray card border
               canvas: '#FAF8F6',      // Subtle warm app canvas
               teal: '#2E7D6B',        // Calm secondary accent
@@ -84,7 +84,7 @@
       background: transparent;
     }
     .phone-scroll::-webkit-scrollbar-thumb {
-      background: rgba(224, 122, 83, 0.32);
+      background: rgba(225, 127, 59, 0.32);
       border-radius: 9999px;
     }
 
@@ -259,7 +259,7 @@
               <circle cx="38" cy="28" r="7" fill="#1E1E1E" />
               <path d="M32 36 Q38 35 43 42 L48 56 L30 56 Z" fill="#1E1E1E" />
               <path d="M44 54 L66 54 L72 64 L58 65 Z" fill="#1D4ED8" />
-              <rect x="46" y="38" width="12" height="9" rx="1.5" fill="#E07A53" />
+              <rect x="46" y="38" width="12" height="9" rx="1.5" fill="#E17F3B" />
             </svg>
           </div>
         </div>
@@ -2129,9 +2129,9 @@
     }
 
     const programmeImageThemes = {
-      steps: 'from-[#FDE3D6] to-[#F4AE8E] text-[#B4512B]',
+      steps: 'from-[#FEE8D5] to-[#F6BB8C] text-[#AE5D24]',
       sleep: 'from-indigo-100 to-indigo-300 text-indigo-800',
-      both:  'from-[#FDE3D6] to-indigo-200 text-indigo-800',
+      both:  'from-[#FEE8D5] to-indigo-200 text-indigo-800',
       wellness: 'from-[#DDF1EC] to-[#9FD3C5] text-neuro-teal'
     };
 
@@ -2316,7 +2316,7 @@
       badge.textContent = 'Personal Information';
       content.innerHTML = `
         <div class="space-y-3 animate-screen">
-          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F3DFD7] flex items-center gap-3">
+          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F4E3D6] flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-base flex items-center justify-center shadow">JT</div>
             <div>
               <h3 class="font-display font-extrabold text-sm text-neuro-ink">John Tan</h3>
@@ -2408,10 +2408,10 @@
         const y = chartH - barH;
         const fill = isStepsAlert
           ? (d.isToday ? '#DC2626' : '#FCA5A5')
-          : (d.isToday ? '#E07A53' : '#F2C0AC');
+          : (d.isToday ? '#E17F3B' : '#F4C9AA');
         const textFill = isStepsAlert
           ? (d.isToday ? '#B91C1C' : '#68635F')
-          : (d.isToday ? '#D96B43' : '#68635F');
+          : (d.isToday ? '#DA712B' : '#68635F');
         return `
           <g transform="translate(${16 + i * 41}, 0)">
             <rect x="0" y="${y}" width="22" height="${barH}" rx="5" fill="${fill}" />
@@ -2445,9 +2445,9 @@
           </div>
 
           <svg viewBox="0 0 305 114" class="w-full h-28 overflow-visible">
-            <line x1="8" y1="${goalY}" x2="298" y2="${goalY}" stroke="#E07A53" stroke-width="1.4" stroke-dasharray="4 3" />
-            <rect x="216" y="${goalY - 12}" width="80" height="11" rx="3" fill="#FDF5F2" />
-            <text x="256" y="${goalY - 4}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#D96B43">Goal: ${goalSteps.toLocaleString()}</text>
+            <line x1="8" y1="${goalY}" x2="298" y2="${goalY}" stroke="#E17F3B" stroke-width="1.4" stroke-dasharray="4 3" />
+            <rect x="216" y="${goalY - 12}" width="80" height="11" rx="3" fill="#FDF6F2" />
+            <text x="256" y="${goalY - 4}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#DA712B">Goal: ${goalSteps.toLocaleString()}</text>
             <line x1="8" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
             ${barsSvg}
           </svg>
@@ -2492,8 +2492,8 @@
           <svg viewBox="0 0 305 112" class="w-full h-28 overflow-visible">
             <defs>
               <linearGradient id="speedAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#E07A53" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#E07A53" stop-opacity="0.02"/>
+                <stop offset="0%" stop-color="#E17F3B" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#E17F3B" stop-opacity="0.02"/>
               </linearGradient>
             </defs>
 
@@ -2505,12 +2505,12 @@
 
             <line x1="20" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
             <polygon points="${areaPoints}" fill="url(#speedAreaGrad)" />
-            <polyline fill="none" stroke="#E07A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+            <polyline fill="none" stroke="#E17F3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
 
             ${points.map((p, i) => `
               <g>
-                <circle cx="${p.x}" cy="${p.y}" r="${p.speed === peakSpeed ? 3.5 : 2.2}" fill="${p.speed >= 40 ? '#D96B43' : '#9CA3AF'}" />
-                ${p.speed === peakSpeed ? `<text x="${p.x}" y="${p.y - 5}" text-anchor="middle" font-size="8" font-weight="800" fill="#D96B43">${peakSpeed} (8 AM)</text>` : ''}
+                <circle cx="${p.x}" cy="${p.y}" r="${p.speed === peakSpeed ? 3.5 : 2.2}" fill="${p.speed >= 40 ? '#DA712B' : '#9CA3AF'}" />
+                ${p.speed === peakSpeed ? `<text x="${p.x}" y="${p.y - 5}" text-anchor="middle" font-size="8" font-weight="800" fill="#DA712B">${peakSpeed} (8 AM)</text>` : ''}
                 ${i % 2 === 0 ? `<text x="${p.x}" y="${chartH + 11}" text-anchor="middle" font-size="7.8" fill="#68635F">${p.hour}</text>` : ''}
               </g>
             `).join('')}
@@ -2534,7 +2534,7 @@
         const x = leftPad + idx * stepX;
         const barH = slot.steps > 0 ? Math.max(5, Math.round((slot.steps / maxSteps) * chartH)) : 2;
         const y = chartH - barH;
-        const fill = slot.quiet ? '#EF4444' : (slot.steps >= 180 ? '#E07A53' : '#2E7D6B');
+        const fill = slot.quiet ? '#EF4444' : (slot.steps >= 180 ? '#E17F3B' : '#2E7D6B');
         return `
           <g>
             <rect x="${x - 5}" y="${y}" width="10" height="${barH}" rx="2.5" fill="${slot.steps === 0 ? '#E5E7EB' : fill}" />
@@ -2627,8 +2627,8 @@
         const barH = Math.max(8, chartH - y);
         return `
           <g transform="translate(${24 + i * 39.5}, 0)">
-            <rect x="0" y="${chartH - barH}" width="22" height="${barH}" rx="5" fill="${n.isToday ? '#E07A53' : '#F2C0AC'}" />
-            <text x="11" y="${Math.max(10, chartH - barH - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${n.isToday ? '#D96B43' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${eff}%</text>
+            <rect x="0" y="${chartH - barH}" width="22" height="${barH}" rx="5" fill="${n.isToday ? '#E17F3B' : '#F4C9AA'}" />
+            <text x="11" y="${Math.max(10, chartH - barH - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${n.isToday ? '#DA712B' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${eff}%</text>
             <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.5" font-weight="${n.isToday ? '800' : '500'}" fill="${n.isToday ? '#1E1E1E' : '#68635F'}">${n.day}</text>
           </g>
         `;
@@ -2652,9 +2652,9 @@
 
           <svg viewBox="0 0 305 114" class="w-full h-28 overflow-visible">
             <text x="16" y="7" text-anchor="end" font-size="7.5" fill="#9CA3AF">${maxVal}%</text>
-            <text x="16" y="${targetY + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#D96B43">${target}%</text>
+            <text x="16" y="${targetY + 3}" text-anchor="end" font-size="7.5" font-weight="700" fill="#DA712B">${target}%</text>
             <text x="16" y="${chartH}" text-anchor="end" font-size="7.5" fill="#9CA3AF">${minVal}%</text>
-            <line x1="20" y1="${targetY}" x2="298" y2="${targetY}" stroke="#E07A53" stroke-width="1.4" stroke-dasharray="4 3" />
+            <line x1="20" y1="${targetY}" x2="298" y2="${targetY}" stroke="#E17F3B" stroke-width="1.4" stroke-dasharray="4 3" />
             <line x1="20" y1="${chartH}" x2="298" y2="${chartH}" stroke="#E5E7EB" stroke-width="1.2" />
             ${barsSvg}
           </svg>
@@ -2683,8 +2683,8 @@
         const yTop = yFor(n.bed);
         const yBottom = yFor(n.wake);
         const isLate = (n.bed - usual) * 60 >= 30;
-        const fill = n.isToday ? '#E07A53' : '#F2C0AC';
-        const labelFill = n.isToday ? '#D96B43' : (isLate ? '#B45309' : '#68635F');
+        const fill = n.isToday ? '#E17F3B' : '#F4C9AA';
+        const labelFill = n.isToday ? '#DA712B' : (isLate ? '#B45309' : '#68635F');
         const bedLabel = formatClock(n.bed).replace(' PM', 'p').replace(' AM', 'a');
         return `
           <g transform="translate(${x}, 0)">
@@ -2747,7 +2747,7 @@
             <svg viewBox="0 0 305 28" class="w-full h-7 overflow-visible">
               <rect x="0" y="6" width="${scaleW}" height="8" rx="4" fill="#F3F4F6" />
               <rect x="${bandX}" y="6" width="${bandW}" height="8" fill="#2E7D6B" opacity="0.35" />
-              <circle cx="${markerX}" cy="10" r="5.5" fill="${inRange ? '#2E7D6B' : '#E07A53'}" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="${markerX}" cy="10" r="5.5" fill="${inRange ? '#2E7D6B' : '#E17F3B'}" stroke="#FFFFFF" stroke-width="2" />
               <text x="0" y="26" text-anchor="start" font-size="7.5" fill="#9CA3AF">0</text>
               <text x="${bandX + bandW / 2}" y="26" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2E7D6B">Optimal ${sriMin}–${sriMax}</text>
               <text x="${scaleW}" y="26" text-anchor="end" font-size="7.5" fill="#9CA3AF">100</text>
@@ -2779,8 +2779,8 @@
         const barH = Math.max(8, chartH - y);
         return `
           <g transform="translate(${24 + i * 39.5}, 0)">
-            <rect x="0" y="${chartH - barH}" width="22" height="${barH}" rx="5" fill="${n.isToday ? '#E07A53' : '#F2C0AC'}" />
-            <text x="11" y="${Math.max(10, chartH - barH - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${n.isToday ? '#D96B43' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${n.wasoMin}</text>
+            <rect x="0" y="${chartH - barH}" width="22" height="${barH}" rx="5" fill="${n.isToday ? '#E17F3B' : '#F4C9AA'}" />
+            <text x="11" y="${Math.max(10, chartH - barH - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${n.isToday ? '#DA712B' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${n.wasoMin}</text>
             <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.5" font-weight="${n.isToday ? '800' : '500'}" fill="${n.isToday ? '#1E1E1E' : '#68635F'}">${n.day}</text>
           </g>
         `;
@@ -2889,7 +2889,7 @@
           <rect x="236" y="113" width="50" height="3.5" rx="1.5" fill="#A47E60" />
           <rect x="240" y="116" width="3" height="9" fill="#8B6B4E" />
           <rect x="279" y="116" width="3" height="9" fill="#8B6B4E" />
-          <rect x="245" y="101" width="13" height="13" rx="5" fill="#E07A53" />
+          <rect x="245" y="101" width="13" height="13" rx="5" fill="#E17F3B" />
           <circle cx="251.5" cy="96" r="5" fill="#F3CDAE" />
           <path d="M246.5 95 a5 5 0 0 1 10 0 q-5 -3 -10 0 z" fill="#E5E7EB" />
           <rect x="263" y="101" width="13" height="13" rx="5" fill="#2E7D6B" />
@@ -3194,7 +3194,7 @@
           </div>
 
           <!-- Daily Steps Card -->
-          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F3DFD7] shadow-sm space-y-2.5">
+          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F4E3D6] shadow-sm space-y-2.5">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
                 <div class="w-11 h-11 rounded-2xl bg-white border border-neuro-orange/25 shadow-sm flex items-center justify-center shrink-0">
@@ -3789,7 +3789,7 @@
 
     // A simple smiling person for the sample photos. x = centre, y = feet (or seat line when seated).
     function memPerson(x, y, s, o = {}) {
-      const skin = o.skin || '#F3CDAE', shirt = o.shirt || '#E07A53', pants = o.pants || '#4B5563', hair = o.hair || '#D1D5DB';
+      const skin = o.skin || '#F3CDAE', shirt = o.shirt || '#E17F3B', pants = o.pants || '#4B5563', hair = o.hair || '#D1D5DB';
       const legH = o.seated ? 0 : 30, bodyH = 34;
       const bodyTop = -legH - bodyH, hy = bodyTop - 12;
       let g = '';
@@ -3822,7 +3822,7 @@
           <path d="M70 240 C95 210 150 200 240 196 L240 214 C170 216 125 224 108 240 Z" fill="#EADBC8"/>
           ${treeSvg(205, 168, 22, '#9CC5B6')}${treeSvg(26, 172, 16, '#A9CFC1')}
           ${memPerson(104, 214, 1.1, JOHN)}
-          ${memPerson(146, 214, 1.05, { shirt: '#E07A53', hair: '#2B201B', longHair: true, pants: '#374151' })}
+          ${memPerson(146, 214, 1.05, { shirt: '#E17F3B', hair: '#2B201B', longHair: true, pants: '#374151' })}
           <path d="M125 92 c-2.4 -3.9 -8.1 -1.8 -6.3 2.4 c1.2 2.7 6.3 6 6.3 6 s5.1 -3.3 6.3 -6 c1.8 -4.2 -3.9 -6.3 -6.3 -2.4 z" fill="#EF8A7A"/>`;
       } else if (kind === 'kopi') {
         body = `
@@ -3832,7 +3832,7 @@
           ${Array.from({ length: 12 }, (_, i) => Array.from({ length: 3 }, (_, j) => `<rect x="${i * 20}" y="${120 + j * 20}" width="20" height="20" fill="${(i + j) % 2 ? '#DCEFE7' : '#FFFFFF'}"/>`).join('')).join('')}
           <rect x="0" y="180" width="240" height="60" fill="#E9D8C3"/>
           <rect x="160" y="48" width="56" height="44" rx="4" fill="#FFFFFF" stroke="#E5D3BC" stroke-width="2"/>
-          <rect x="168" y="56" width="40" height="5" rx="2" fill="#E07A53"/><rect x="168" y="66" width="30" height="4" rx="2" fill="#D6C2A8"/><rect x="168" y="75" width="34" height="4" rx="2" fill="#D6C2A8"/>
+          <rect x="168" y="56" width="40" height="5" rx="2" fill="#E17F3B"/><rect x="168" y="66" width="30" height="4" rx="2" fill="#D6C2A8"/><rect x="168" y="75" width="34" height="4" rx="2" fill="#D6C2A8"/>
           ${memPerson(78, 176, 1.15, JOHN)}
           ${memPerson(162, 176, 1.12, { shirt: '#EC8FA3', hair: '#E5E7EB', bun: true })}
           <ellipse cx="120" cy="178" rx="78" ry="13" fill="#F4F4F2" stroke="#D6D3CF" stroke-width="2"/>
@@ -3844,12 +3844,12 @@
           <rect width="240" height="240" fill="#EEF6F3"/>
           <rect x="18" y="40" width="70" height="56" rx="4" fill="#CFE8F3" stroke="#FFFFFF" stroke-width="4"/><path d="M53 40 V96 M18 68 H88" stroke="#FFFFFF" stroke-width="3"/>
           <path d="M0 22 Q120 50 240 22" stroke="#C9B8A6" stroke-width="1.5" fill="none"/>
-          ${[14, 40, 66, 92, 118, 144, 170, 196, 222].map((x, i) => `<path d="M${x - 8} ${24 + Math.sin((x / 240) * Math.PI) * 13} L${x + 8} ${24 + Math.sin((x / 240) * Math.PI) * 13} L${x} ${38 + Math.sin((x / 240) * Math.PI) * 13} Z" fill="${['#E07A53', '#F9C470', '#2E7D6B', '#818CF8'][i % 4]}"/>`).join('')}
+          ${[14, 40, 66, 92, 118, 144, 170, 196, 222].map((x, i) => `<path d="M${x - 8} ${24 + Math.sin((x / 240) * Math.PI) * 13} L${x + 8} ${24 + Math.sin((x / 240) * Math.PI) * 13} L${x} ${38 + Math.sin((x / 240) * Math.PI) * 13} Z" fill="${['#E17F3B', '#F9C470', '#2E7D6B', '#818CF8'][i % 4]}"/>`).join('')}
           <rect x="0" y="198" width="240" height="42" fill="#E3D3BE"/>
           ${memPerson(46, 222, 0.95, { shirt: '#D99B26', hair: '#D1D5DB', armUp: true })}
           ${memPerson(96, 222, 0.98, { ...JOHN, armUp: true })}
           ${memPerson(146, 222, 0.95, { shirt: '#818CF8', hair: '#E5E7EB', bun: true })}
-          ${memPerson(196, 222, 0.95, { shirt: '#E07A53', hair: '#9CA3AF', armUp: true })}`;
+          ${memPerson(196, 222, 0.95, { shirt: '#E17F3B', hair: '#9CA3AF', armUp: true })}`;
       } else if (kind === 'visit') {
         body = `
           <rect width="240" height="240" fill="#FDF0E6"/>
@@ -4319,8 +4319,8 @@
         const y = yFor(d.speed);
         return `
           <g transform="translate(${24 + i * 39.5}, 0)">
-            <rect x="0" y="${y}" width="22" height="${chartH - y}" rx="5" fill="${d.isToday ? '#E07A53' : '#F2C0AC'}" />
-            <text x="11" y="${Math.max(10, y - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${d.isToday ? '#D96B43' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${d.speed}</text>
+            <rect x="0" y="${y}" width="22" height="${chartH - y}" rx="5" fill="${d.isToday ? '#E17F3B' : '#F4C9AA'}" />
+            <text x="11" y="${Math.max(10, y - 4)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="${d.isToday ? '#DA712B' : '#68635F'}" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">${d.speed}</text>
             <text x="11" y="${chartH + 12}" text-anchor="middle" font-size="8.5" font-weight="${d.isToday ? '800' : '500'}" fill="${d.isToday ? '#1E1E1E' : '#68635F'}">${d.day}</text>
           </g>
         `;
@@ -4367,10 +4367,10 @@
       // Colour scale: steps in that hour
       const SCALE = [
         { max: 0,        colour: '#F3F4F6', label: '0' },
-        { max: 39,       colour: '#FDE7DD', label: '1–39' },
-        { max: 99,       colour: '#F6C3AD', label: '40–99' },
-        { max: 179,      colour: '#EE9A77', label: '100–179' },
-        { max: Infinity, colour: '#E07A53', label: '180+' }
+        { max: 39,       colour: '#FEEBDC', label: '1–39' },
+        { max: 99,       colour: '#F8CCAB', label: '40–99' },
+        { max: 179,      colour: '#F0A268', label: '100–179' },
+        { max: Infinity, colour: '#E17F3B', label: '180+' }
       ];
       const colour = v => SCALE.find(b => v <= b.max).colour;
       const quietCols = [7, 8];   // 1 PM and 2 PM
@@ -4625,14 +4625,14 @@
         const barH = v => Math.max(3, (v / max) * 34);
         const goalY = 38 - (state.goalSteps / max) * 34;
         return `
-          <div class="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#F6AE8C] via-[#EA8E66] to-[#D96B43] flex items-center justify-center gap-2.5">
+          <div class="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#F8BC8A] via-[#EC9857] to-[#DA712B] flex items-center justify-center gap-2.5">
             <span class="absolute -left-6 -bottom-8 w-20 h-20 rounded-full bg-white/10"></span>
             <span class="absolute -right-4 -top-8 w-16 h-16 rounded-full bg-white/10"></span>
             <div class="relative w-12 h-12 shrink-0">
               <svg viewBox="0 0 48 48" class="w-full h-full -rotate-90" aria-hidden="true">
                 <circle cx="24" cy="24" r="${r}" fill="#FFFFFF" />
                 <circle cx="24" cy="24" r="${r}" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="5" />
-                <circle cx="24" cy="24" r="${r}" fill="none" stroke="#C55A32" stroke-width="5" stroke-linecap="round"
+                <circle cx="24" cy="24" r="${r}" fill="none" stroke="#B76329" stroke-width="5" stroke-linecap="round"
                         stroke-dasharray="${(pct * circ).toFixed(1)} ${circ.toFixed(1)}" />
               </svg>
               <i class="fa-solid fa-shoe-prints -rotate-90 absolute inset-0 m-auto w-fit h-fit text-neuro-orange text-sm"></i>
@@ -4812,8 +4812,8 @@
         label: 'Steps', icon: 'fa-shoe-prints',
         pill: 'bg-neuro-blush text-neuro-deepOrange border-neuro-orange/30',
         text: 'text-neuro-deepOrange', check: 'text-neuro-orange',
-        thumb: 'bg-gradient-to-br from-[#FDE3D6] to-[#F4AE8E]', thumbIcon: 'text-[#B4512B]',
-        box: 'bg-neuro-blush border-neuro-orange/30 shadow-[0_6px_18px_rgba(224,122,83,0.22)]',
+        thumb: 'bg-gradient-to-br from-[#FEE8D5] to-[#F6BB8C]', thumbIcon: 'text-[#AE5D24]',
+        box: 'bg-neuro-blush border-neuro-orange/30 shadow-[0_6px_18px_rgba(225, 127, 59,0.22)]',
         button: 'bg-neuro-orange hover:bg-neuro-darkOrange'
       },
       sleep: {
@@ -4898,7 +4898,7 @@
         group:     ['#FDE2CF', '#FDF8F3'],
         kopi:      ['#FDE9D5', '#FFF8EF'],
         journal:   ['#FBE3CC', '#F6D2B4']
-      }[scene] || ['#FDF5F2', '#FFFFFF'];
+      }[scene] || ['#FDF6F2', '#FFFFFF'];
 
       let art = '';
       if (scene === 'morning') {
@@ -4912,7 +4912,7 @@
           <rect x="0" y="97" width="320" height="4" fill="#F6E8DB" />
           ${treeSvg(130, 94, 10, '#9CC5B6')}
           ${treeSvg(300, 94, 12, '#86B9A8')}
-          ${walkerSvg(168, 96, 1.15, '#D96B43')}
+          ${walkerSvg(168, 96, 1.15, '#DA712B')}
         `;
       } else if (scene === 'afternoon') {
         art = `
@@ -4951,7 +4951,7 @@
           <rect x="0" y="92" width="320" height="18" fill="#CDE4DA" />
           <rect x="0" y="97" width="320" height="5" fill="#E8F3EE" />
           ${walkerSvg(150, 97, 1.1, '#2E7D6B')}
-          ${walkerSvg(178, 97, 1.15, '#E07A53')}
+          ${walkerSvg(178, 97, 1.15, '#E17F3B')}
         `;
       } else if (scene === 'kopi') {
         // Two friends chatting over kopi at a table, with a window and a hanging lamp
@@ -4960,7 +4960,7 @@
           <line x1="55" y1="18" x2="55" y2="70" stroke="#E7CDB3" stroke-width="2.5" />
           <line x1="20" y1="44" x2="90" y2="44" stroke="#E7CDB3" stroke-width="2.5" />
           <line x1="160" y1="0" x2="160" y2="22" stroke="#B9967A" stroke-width="1.5" />
-          <path d="M148 32 L172 32 L166 22 L154 22 Z" fill="#F2C0AC" />
+          <path d="M148 32 L172 32 L166 22 L154 22 Z" fill="#F4C9AA" />
           <circle cx="160" cy="40" r="18" fill="#FDE7B0" opacity="0.35" />
           <rect x="0" y="94" width="320" height="16" fill="#EAD5BF" />
           <rect x="128" y="62" width="64" height="4" rx="2" fill="#A47E60" />
@@ -4972,7 +4972,7 @@
           <circle cx="116" cy="53" r="8" fill="#E9B893" />
           <path d="M108 52 a8 8 0 0 1 16 0 q-8 -4 -16 0 z" fill="#3F3A36" />
           <rect x="104" y="86" width="24" height="3" rx="1.5" fill="#8B6B4E" />
-          <rect x="194" y="62" width="20" height="24" rx="8" fill="#E07A53" />
+          <rect x="194" y="62" width="20" height="24" rx="8" fill="#E17F3B" />
           <circle cx="204" cy="53" r="8" fill="#F3CDAE" />
           <path d="M196 52 a8 8 0 0 1 16 0 q-8 -3 -16 0 z" fill="#D1D5DB" />
           <rect x="192" y="86" width="24" height="3" rx="1.5" fill="#8B6B4E" />
@@ -4993,7 +4993,7 @@
           <rect x="0" y="84" width="320" height="26" fill="#B88A66" />
           <rect x="0" y="84" width="320" height="4" fill="#A47A58" />
           <path d="M60 84 L66 84 L70 46 L64 46 Z" fill="#6B5A4E" />
-          <path d="M56 46 L88 46 L80 30 L64 30 Z" fill="#E07A53" />
+          <path d="M56 46 L88 46 L80 30 L64 30 Z" fill="#E17F3B" />
           <path d="M120 82 L160 78 L160 92 L120 96 Z" fill="#FFFFFF" />
           <path d="M160 78 L200 82 L200 96 L160 92 Z" fill="#FAF6EF" />
           <line x1="160" y1="78" x2="160" y2="92" stroke="#D6C7B4" stroke-width="1" />
@@ -5014,7 +5014,7 @@
           <rect x="0" y="97" width="320" height="4" fill="#F7EDE3" />
           ${walkerSvg(90, 97, 1.05, '#B7791F')}
           ${walkerSvg(122, 97, 1.15, '#2E7D6B')}
-          ${walkerSvg(154, 97, 1.1, '#E07A53')}
+          ${walkerSvg(154, 97, 1.1, '#E17F3B')}
         `;
       }
 
@@ -5049,7 +5049,7 @@
           <span class="absolute -left-6 -top-8 w-24 h-24 rounded-full bg-white/50"></span>
           <span class="absolute right-6 -bottom-10 w-28 h-28 rounded-full bg-indigo-100/60"></span>
           <svg viewBox="0 0 320 110" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" aria-hidden="true">
-            ${[0, 1, 2, 3, 4].map(i => `<rect x="${22 + i * 14}" y="${84 - (i + 1) * 9}" width="9" height="${(i + 1) * 9 + 10}" rx="2" fill="${i % 2 ? '#C7D2FE' : '#F6C3AD'}" />`).join('')}
+            ${[0, 1, 2, 3, 4].map(i => `<rect x="${22 + i * 14}" y="${84 - (i + 1) * 9}" width="9" height="${(i + 1) * 9 + 10}" rx="2" fill="${i % 2 ? '#C7D2FE' : '#F8CCAB'}" />`).join('')}
             <path d="M228 86 C246 80 256 64 272 60 C284 57 292 44 304 36" stroke="#A5B4FC" stroke-width="3" fill="none" stroke-linecap="round" />
             <circle cx="304" cy="36" r="4" fill="#818CF8" />
           </svg>
@@ -5476,7 +5476,7 @@
 
           <!-- Personalised matching (uses steps + sleep data, frailty and home address) -->
           <button onclick="openProgrammeMatch()"
-                  class="w-full text-left rounded-2xl p-3.5 bg-white border border-neuro-orange/25 shadow-[0_6px_18px_rgba(224,122,83,0.22)] hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
+                  class="w-full text-left rounded-2xl p-3.5 bg-white border border-neuro-orange/25 shadow-[0_6px_18px_rgba(225, 127, 59,0.22)] hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-neuro-orange shadow-sm flex items-center justify-center shrink-0">
               <i class="fa-solid fa-wand-magic-sparkles text-white text-[15px]"></i>
             </div>
@@ -5522,7 +5522,7 @@
         <div class="space-y-3 animate-screen">
           <h2 class="font-display font-extrabold text-base text-neuro-ink">My Profile</h2>
 
-          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F3DFD7] flex items-center gap-3">
+          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F4E3D6] flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-base flex items-center justify-center shadow">
               JT
             </div>
@@ -5743,13 +5743,19 @@
 
     Object.assign(state, {
       role: 'caregiver',
-      homeView: 'home',                   // Home: 'home' | 'circle' | 'finance' | 'wellbeing'
+      healthSection: 'data',              // John's Health tab: 'data' | 'circle'
+      resourceSection: 'home',            // Resources tab: 'home' (3 cards + search) | 'articles' | 'programmes' | 'finance'
+      resourceSearch: '',
+      homeSearch: '',                     // Home search box (searches the whole app)
+      wbView: 'home',                     // My Wellbeing: 'home' | 'history' (Past Data page)
       articleView: 'home',                // Articles: 'home' | 'guides' | 'science' | 'community'
       articleMetricFilter: 'all',
       guideStage: 'all',
       guidesDone: { 'g-mci': true, 'g-talk': true, 'g-walk': true },
       communityTopic: 'all',
-      programmeAudience: 'you',           // Programmes: 'you' (support for Sarah) | 'john'
+      programmeAudience: 'john',          // Programmes: 'john' (default) | 'you' (support for Sarah)
+      cgProgrammeSearch: '',              // Search box in Programmes → For You
+      articleSearch: '',                  // Search box on the Articles landing page
       cgProgrammeFilter: 'all',           // 'all' | 'support' | 'training'
       johnStage: 'mci',                   // 'mci' | 'dementia' (filters John's programmes)
       quote: "You don't have to carry it all alone. Small steps, shared with the people around you, make the journey lighter.",
@@ -5843,7 +5849,7 @@
       Understanding: { thumb: 'from-sky-100 to-sky-300',           icon: 'text-sky-800' },
       Communication: { thumb: 'from-[#DDF1EC] to-[#9FD3C5]',       icon: 'text-[#1F5F51]' },
       Behaviours:    { thumb: 'from-violet-100 to-violet-300',     icon: 'text-violet-800' },
-      'Daily activity': { thumb: 'from-[#FDE3D6] to-[#F4AE8E]',    icon: 'text-[#B4512B]' },
+      'Daily activity': { thumb: 'from-[#FEE8D5] to-[#F6BB8C]',    icon: 'text-[#AE5D24]' },
       Sleep:         { thumb: 'from-indigo-100 to-indigo-300',     icon: 'text-indigo-800' },
       Wellbeing:     { thumb: 'from-[#DDF1EC] to-[#9FD3C5]',       icon: 'text-[#1F5F51]' },
       Safety:        { thumb: 'from-rose-100 to-rose-300',         icon: 'text-rose-800' },
@@ -6239,32 +6245,9 @@
       document.getElementById('inPhoneRoleBadge').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-300 flex items-center gap-1';
     }
 
-    function switchTab(newTab) {
-      state.tab = newTab;
-      if (newTab === 'articles') state.articleView = 'home';
-      if (newTab === 'data') { state.dataView = 'home'; state.dataMetricId = null; state.dataSearch = ''; track('data'); }
-      if (newTab === 'programmes') { state.programmeView = 'list'; track('programmes'); }
-      if (newTab === 'home') { state.homeCarouselIndex = 0; state.homeView = 'home'; }
-      if (newTab === 'profile') state.profileView = 'home';
-      closePhoneModal();
-      if (state.slideshow) closeSlideshow();
-      renderPhoneApp();
-      const scroller = document.getElementById('phoneScreenContent');
-      if (scroller) scroller.scrollTop = 0;
-    }
-
     function scrollPhoneTop() {
       const scroller = document.getElementById('phoneScreenContent');
       if (scroller) scroller.scrollTop = 0;
-    }
-
-    function openHomeView(view) {
-      if (state.tab !== 'home') state.tab = 'home';
-      state.homeView = view;
-      track(view);
-      closePhoneModal();
-      renderPhoneApp();
-      scrollPhoneTop();
     }
 
     function backLinkBtn(onclick, label) {
@@ -6278,6 +6261,10 @@
       document.getElementById('phoneModal').classList.add('hidden');
       stopBreathing();
     }
+
+    // Home swiping cards (Daily Encouragement, guide, research, support, grants).
+    // Hidden for now so Today's Check-in sits at the top; set to true to bring the carousel back.
+    const CG_HOME_CAROUSEL = false;
 
     // ---- Home carousel: encouragement first, then a guide, research, support and grants ----
     const CG_CAROUSEL = { guide: 'g-talk', evidence: 'cg-sci-2', programme: 'cgp-1' };
@@ -6293,9 +6280,67 @@
       return slides;
     }
 
+    // Calm sage-and-lavender garden behind the caregiver's Daily Encouragement: a daughter walking arm in arm with her dad
+    function renderEncouragementScene() {
+      const id = `enc${++sceneUid}`;
+      const flower = (x, y, c) => `<path d="M${x} ${y + 9} v-8" stroke="#6FA98F" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.6" fill="${c}"/><circle cx="${x}" cy="${y}" r="1" fill="#FFF6D6"/>`;
+      return `
+        <svg viewBox="0 0 340 140" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5F2FC" />
+              <stop offset="100%" stop-color="#DCEFE7" />
+            </linearGradient>
+          </defs>
+          <rect width="340" height="140" fill="url(#${id}sky)" />
+          <g fill="#FFFFFF" opacity="0.85">
+            <ellipse cx="236" cy="78" rx="20" ry="5.5" /><ellipse cx="247" cy="74" rx="11" ry="5.5" />
+            <ellipse cx="292" cy="62" rx="15" ry="4" /><ellipse cx="300" cy="59" rx="8" ry="4" />
+          </g>
+          <path d="M0 106 C60 92 120 100 180 95 C240 90 290 84 340 90 L340 140 L0 140 Z" fill="#C9E4D6" />
+          <path d="M0 120 C70 110 150 118 220 112 C270 108 310 110 340 114 L340 140 L0 140 Z" fill="#A9D3BF" />
+          <path d="M150 140 C156 129 178 123 212 117 C236 113 258 109 280 104 L284 105 C262 111 242 116 222 121 C194 128 178 133 176 140 Z" fill="#F2EBDC" opacity="0.95" />
+          <rect x="310" y="94" width="4" height="22" rx="2" fill="#9A7458" />
+          <circle cx="312" cy="86" r="12" fill="#B9A9DE" opacity="0.9" />
+          <circle cx="302" cy="93" r="8" fill="#CFC3EA" />
+          <circle cx="322" cy="92" r="8" fill="#A796D6" />
+          <path d="M290 112 c-1.4 -2.3 -4.8 -1.1 -3.7 1.4 c0.7 1.6 3.7 3.5 3.7 3.5 s3 -1.9 3.7 -3.5 c1.1 -2.5 -2.3 -3.7 -3.7 -1.4 z" fill="#EF8A7A" />
+          ${flower(18, 120, '#F5B7C5')}${flower(28, 125, '#FCD34D')}${flower(108, 122, '#C4B5FD')}${flower(118, 127, '#F5B7C5')}${flower(256, 118, '#FCD34D')}
+          <g transform="translate(-8 7)">
+          <line x1="49" y1="111" x2="47" y2="129" stroke="#8B6B4E" stroke-width="1.8" stroke-linecap="round" />
+          <rect x="57" y="118" width="3.6" height="11" rx="1.8" fill="#4B5563" />
+          <rect x="62.4" y="118" width="3.6" height="11" rx="1.8" fill="#4B5563" />
+          <rect x="54" y="103" width="15" height="17" rx="5.5" fill="#2E7D6B" />
+          <rect x="47.5" y="107" width="8" height="3.4" rx="1.7" fill="#2E7D6B" transform="rotate(22 51 109)" />
+          <circle cx="61.5" cy="97.5" r="5.3" fill="#F3CDAE" />
+          <path d="M56.2 96.6 a5.3 5.3 0 0 1 10.6 0 q-5.3 -3 -10.6 0 z" fill="#E5E7EB" />
+          <rect x="78.5" y="117" width="3.6" height="12" rx="1.8" fill="#5B4636" />
+          <rect x="83.9" y="117" width="3.6" height="12" rx="1.8" fill="#5B4636" />
+          <rect x="75.5" y="101" width="15" height="18" rx="5.5" fill="#E17F3B" />
+          <rect x="66" y="107.5" width="12" height="3.6" rx="1.8" fill="#E17F3B" />
+          <path d="M77.4 94.8 c0 -7.6 11.2 -7.6 11.2 0 l0.8 8.4 c-2.6 1.6 -10.2 1.6 -12.8 0 z" fill="#2B201B" />
+          <circle cx="83" cy="95" r="5.4" fill="#F3CDAE" />
+          <path d="M77.6 94.2 a5.4 5.4 0 0 1 10.8 0 q-6 -2.6 -10.8 0 z" fill="#2B201B" />
+          </g>
+        </svg>
+      `;
+    }
+
     function renderHomeCarouselSlide(slide) {
       if (slide.type === 'quote') {
-        return renderHomeCarouselSlideBase(slide).replace('Daily Inspiration', 'Daily Encouragement');
+        return `
+          <div class="relative overflow-hidden rounded-2xl py-3.5 px-5 border border-[#9FD3C5] shadow-md bg-white flex flex-col justify-start gap-1.5 h-full min-h-[132px]">
+            ${renderEncouragementScene()}
+            <div class="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-white/75 via-white/40 to-transparent pointer-events-none"></div>
+            <i class="fa-solid fa-quote-right absolute right-3 top-1.5 text-[34px] text-neuro-teal/25 pointer-events-none"></i>
+            <div class="relative text-[11.5px] font-bold uppercase tracking-wider text-[#1F5F51] flex items-center gap-1.5">
+              <i class="fa-solid fa-hand-holding-heart text-neuro-teal text-[13px]"></i> Daily Encouragement
+            </div>
+            <p class="relative text-[13px] font-semibold text-[#173F36] italic leading-snug">
+              "${state.quote}"
+            </p>
+          </div>
+        `;
       }
       let visual, chip, title, text, cta, onclick;
       if (slide.type === 'guide') {
@@ -6417,10 +6462,6 @@
             <i class="fa-solid fa-heart text-neuro-teal text-[12px] mt-0.5"></i>
             <p class="text-[11px] text-neuro-ink leading-snug">Dad felt lonely on ${needs.lonelyDays} day${needs.lonelyDays === 1 ? '' : 's'} recently. A short message can brighten his day.</p>
           </div>` : ''}
-          <div class="p-2.5 rounded-xl bg-neuro-canvas border border-neuro-border">
-            <div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">Your last message</div>
-            <p class="text-[12px] text-neuro-ink italic leading-snug mt-0.5">"${escapeHtml(state.sarahNote.text)}"</p>
-          </div>
           <div class="flex flex-wrap gap-1.5">
             ${QUICK_MESSAGES.map((m, i) => `
               <button onclick="sendQuickMessage(${i})" class="px-2.5 py-1 rounded-full bg-neuro-blush text-neuro-deepOrange text-[11px] font-semibold border border-neuro-orange/30 hover:bg-neuro-peach text-left">${escapeHtml(m)}</button>
@@ -6446,7 +6487,7 @@
       const jm = todayMood();
       const jd = jm ? moodDisplay(jm) : null;
       return `
-        <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F3DFD7] shadow-sm space-y-2.5">
+        <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F4E3D6] shadow-sm space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <div class="w-10 h-10 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-sm flex items-center justify-center shadow-sm">JT</div>
@@ -6487,17 +6528,12 @@
     }
 
     function renderPatientHome() {
-      if (state.homeView === 'circle') return renderCareCircleScreen();
-      if (state.homeView === 'finance') return renderFinanceScreen();
-      if (state.homeView === 'wellbeing') return renderWellbeingScreen();
-
+      // Same four places as the bottom tabs
       const homeMenu = [
-        { onclick: "switchTab('data')",          icon: 'fa-chart-simple',       label: "John's Health",  sub: 'Steps, sleep & mood', tile: 'bg-neuro-blush text-neuro-deepOrange' },
-        { onclick: "openHomeView('circle')",     icon: 'fa-people-roof',        label: 'Care Circle',    sub: 'Share tasks',     tile: 'bg-sky-50 text-sky-700' },
-        { onclick: "switchTab('articles')",      icon: 'fa-book-open-reader',   label: 'Articles',       sub: 'Guides & research', tile: 'bg-neuro-amberLight text-amber-700' },
-        { onclick: "switchTab('programmes')",    icon: 'fa-people-group',       label: 'Programmes',     sub: 'For you & John',      tile: 'bg-neuro-tealLight text-neuro-teal' },
-        { onclick: "openHomeView('finance')",    icon: 'fa-hand-holding-dollar', label: 'Financial Help', sub: 'Grants & costs',         tile: 'bg-emerald-50 text-emerald-700' },
-        { onclick: "openHomeView('wellbeing')",  icon: 'fa-spa',                label: 'My Wellbeing',   sub: 'Check-ins & tools',    tile: 'bg-violet-50 text-violet-700' }
+        { onclick: "switchTab('health')",    icon: 'fa-heart-pulse',       label: "John's Health", sub: 'Data & Care Circle',   tile: 'bg-neuro-blush text-neuro-deepOrange' },
+        { onclick: "switchTab('resources')", icon: 'fa-book-open-reader',  label: 'Resources',     sub: 'Learning & support', tile: 'bg-neuro-tealLight text-neuro-teal' },
+        { onclick: "switchTab('wellbeing')", icon: 'fa-spa',               label: 'My Wellbeing',  sub: 'Check-ins & coping', tile: 'bg-violet-50 text-violet-700' },
+        { onclick: "switchTab('profile')",   icon: 'fa-user',              label: 'My Profile',    sub: 'Details & settings',   tile: 'bg-neuro-amberLight text-amber-700' }
       ];
       const acts = getCaregiverActions();
 
@@ -6510,7 +6546,20 @@
             </button>
           </div>
 
-          ${renderHomeCarousel()}
+          ${renderSearchBar('homeSearchInput', state.homeSearch, 'Search anything, e.g. grants, sleep', 'onHomeSearch', 'clearHomeSearch')}
+
+          <div id="homeSearchResults" class="space-y-2 ${state.homeSearch.trim() ? '' : 'hidden'}">${renderHomeSearchResults()}</div>
+
+          <div id="homeBody" class="space-y-3 ${state.homeSearch.trim() ? 'hidden' : ''}">
+          ${CG_HOME_CAROUSEL ? renderHomeCarousel() : ''}
+
+          <div class="space-y-1.5">
+            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink px-0.5">Today's Check-in</h3>
+            <div class="grid grid-cols-2 gap-2">
+              ${renderHomeWellbeingCard()}
+              ${renderHomeCareLogCard()}
+            </div>
+          </div>
 
           <div class="space-y-1.5">
             <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink px-0.5">Menu</h3>
@@ -6523,7 +6572,7 @@
                   </div>
                   <div class="min-w-0 leading-tight">
                     <div class="text-[12px] font-bold text-neuro-ink">${m.label}</div>
-                    <div class="text-[9.5px] text-neuro-muted truncate">${m.sub}</div>
+                    <div class="text-[9.5px] text-neuro-muted leading-snug">${m.sub}</div>
                   </div>
                 </button>
               `).join('')}
@@ -6531,14 +6580,6 @@
           </div>
 
           ${renderJohnDayCard()}
-
-          <div class="space-y-1.5">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink px-0.5">Today's Check-in</h3>
-            <div class="grid grid-cols-2 gap-2">
-              ${renderHomeWellbeingCard()}
-              ${renderHomeCareLogCard()}
-            </div>
-          </div>
 
           ${renderMessageCard()}
 
@@ -6559,6 +6600,7 @@
                 </div>
               `).join('')}
             </div>
+          </div>
           </div>
         </div>
       `;
@@ -7021,7 +7063,7 @@
     function renderSupportLinks() {
       return `
         <div class="space-y-1.5">
-          <button onclick="state.programmeAudience='you'; state.cgProgrammeFilter='support'; switchTab('programmes')" class="w-full text-left p-2.5 rounded-xl bg-white border border-neuro-border hover:border-neuro-teal flex items-center gap-2.5">
+          <button onclick="openCaregiverProgrammes('support')" class="w-full text-left p-2.5 rounded-xl bg-white border border-neuro-border hover:border-neuro-teal flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-neuro-tealLight text-neuro-teal flex items-center justify-center shrink-0"><i class="fa-solid fa-people-group text-[13px]"></i></div>
             <div class="flex-1 min-w-0"><div class="text-[12px] font-bold text-neuro-ink">Join a caregiver support group</div><div class="text-[10.5px] text-neuro-muted">Free groups, online or in person</div></div>
             <i class="fa-solid fa-chevron-right text-[10px] text-neuro-muted"></i>
@@ -7142,16 +7184,115 @@
       document.getElementById('phoneModal').classList.remove('hidden');
     }
 
-    // ---- My Wellbeing screen ----
-    function renderWellbeingScreen() {
+    // ---- My Wellbeing screen (today → coping tools → past data → support) ----
+    function openWbView(view) { state.wbView = view; renderPhoneApp(); scrollPhoneTop(); }
+    // Scroll the phone screen (not the whole page) so an element sits near the top
+    function scrollPhoneToId(id) {
+      const scroller = document.getElementById('phoneScreenContent');
+      const el = document.getElementById(id);
+      if (!scroller || !el) return;
+      scroller.scrollTop += el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8;
+    }
+
+    function wbSectionTitle(text) {
+      return `<h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink px-0.5">${text}</h3>`;
+    }
+
+    function renderWbTodayCard() {
       const t = state.wbEntries[todayMoodKey()];
       const td = t ? wbDisplay(t) : null;
-      const tough = wbToughDays();
+      return `
+          <button onclick="openWbModal()" class="w-full text-left rounded-2xl p-3 border shadow-sm transition flex items-center gap-3 ${td ? 'bg-white border-neuro-border hover:border-neuro-orange' : 'bg-neuro-blush border-neuro-orange/30 hover:border-neuro-orange'}">
+            <div class="w-11 h-11 rounded-xl border flex items-center justify-center text-[24px] leading-none shrink-0 ${td ? td.cell : 'bg-white border-neuro-orange/30'}">${td ? td.emoji : '<i class="fa-solid fa-plus text-neuro-orange text-base"></i>'}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[12.5px] font-bold text-neuro-ink">${td ? `Today you're feeling ${td.phrase}` : "You haven't checked in today"}</div>
+              <div class="text-[10.5px] text-neuro-muted">${td && t.coping ? `Coping: ${COPING_LABELS[t.coping - 1].toLowerCase()} · tap to change` : 'Tap to add a 30-second check-in'}</div>
+            </div>
+            <i class="fa-solid ${td ? 'fa-pen' : 'fa-chevron-right'} text-neuro-muted/60 text-xs shrink-0"></i>
+          </button>`;
+    }
+
+    function renderCopingToolsGrid() {
+      return `
+          <div class="grid grid-cols-3 gap-2">
+            ${[
+              ['openBreathing()', 'fa-wind', '1-minute breathing', 'bg-neuro-tealLight text-neuro-teal'],
+              ['openGrounding()', 'fa-tree', '5-4-3-2-1 grounding', 'bg-sky-50 text-sky-700'],
+              ['openBreakIdeas()', 'fa-mug-hot', '10-minute break', 'bg-neuro-amberLight text-amber-700']
+            ].map(c => `
+              <button onclick="${c[0]}" class="bg-white rounded-2xl p-2.5 border border-neuro-border shadow-sm hover:border-neuro-orange flex flex-col items-center gap-1.5 text-center">
+                <div class="w-9 h-9 rounded-xl ${c[3]} flex items-center justify-center"><i class="fa-solid ${c[1]}"></i></div>
+                <span class="text-[10.5px] font-semibold text-neuro-ink leading-tight">${c[2]}</span>
+              </button>`).join('')}
+          </div>`;
+    }
+
+    // 7-day coping bars (full size on the Past Data page, mini on the summary card)
+    function renderCopingBars(mini) {
       const week = wbLastDays(7);
-      const goods = Object.entries(state.wbEntries).filter(([, e]) => e.good).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 4);
+      const tone = c => !c ? 'bg-gray-200' : c <= 2 ? 'bg-rose-300' : c === 3 ? 'bg-amber-300' : 'bg-neuro-teal/70';
+      const H = mini ? 28 : 64;
+      return `
+            <div class="flex items-end ${mini ? 'gap-1' : 'gap-1.5'}">
+              ${week.map(d => {
+                const c = d.entry && d.entry.coping;
+                return `<div class="flex-1 flex flex-col items-center gap-1">
+                  <div class="w-full flex items-end" style="height:${H}px"><div class="w-full ${mini ? 'rounded-sm' : 'rounded-md'} ${tone(c)}" style="height:${c ? Math.round((c / 5) * H) : (mini ? 3 : 5)}px"></div></div>
+                  ${mini ? '' : `<span class="text-[9px] ${d.key === todayMoodKey() ? 'font-bold text-neuro-ink' : 'text-neuro-muted'}">${shortDayLabel(d.key)}</span>`}
+                </div>`;
+              }).join('')}
+            </div>`;
+    }
+
+    function renderGoodMomentsList(limit) {
+      const goods = Object.entries(state.wbEntries).filter(([, e]) => e.good).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, limit);
+      return goods.length ? goods.map(([key, e]) => `
+              <button onclick="openWbEntry('${key}')" class="w-full text-left p-2.5 rounded-xl bg-neuro-amberLight/60 border border-amber-200 hover:border-amber-400 transition">
+                <div class="text-[10px] font-semibold text-amber-800">${formatMoodDate(key)}</div>
+                <div class="text-[11.5px] text-neuro-ink leading-snug">${escapeHtml(e.good)}</div>
+              </button>`).join('') : '<p class="text-[11px] text-neuro-muted">Add a good moment in your next check-in.</p>';
+    }
+
+    // Past Data page: coping graph, check-in calendar and good moments
+    function renderWbHistoryScreen() {
       return `
         <div class="space-y-3 animate-screen">
-          ${backLinkBtn("openHomeView('home')", 'Home')}
+          ${backLinkBtn("openWbView('home')", 'My Wellbeing')}
+          <div>
+            <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2"><i class="fa-solid fa-chart-column text-violet-600 text-sm"></i> Past Data</h2>
+            <p class="text-[11px] text-neuro-muted">Your coping trend and previous check-ins.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">How you've been coping</h3>
+              <span class="text-[10px] text-neuro-muted">Last 7 days</span>
+            </div>
+            ${renderCopingBars(false)}
+            <div class="flex items-center justify-center gap-3 text-[9.5px] text-neuro-muted">
+              <span><span class="inline-block w-2 h-2 rounded-sm bg-rose-300 mr-1"></span>Struggling</span>
+              <span><span class="inline-block w-2 h-2 rounded-sm bg-amber-300 mr-1"></span>Getting by</span>
+              <span><span class="inline-block w-2 h-2 rounded-sm bg-neuro-teal/70 mr-1"></span>Coping well</span>
+            </div>
+          </div>
+
+          ${renderWbCalendarCard()}
+
+          <div id="wbGoodMoments" class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2 scroll-mt-2">
+            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i> Good Moments</h3>
+            <p class="text-[10.5px] text-neuro-muted leading-snug">Noticing the good parts of caregiving is linked to less distress for caregivers.</p>
+            ${renderGoodMomentsList(20)}
+          </div>
+        </div>`;
+    }
+
+    function renderWellbeingScreen() {
+      if (state.wbView === 'history') return renderWbHistoryScreen();
+      const tough = wbToughDays();
+      const logged = wbLastDays(7).filter(d => d.entry).length;
+      const goods = Object.entries(state.wbEntries).filter(([, e]) => e.good).sort((a, b) => (a[0] < b[0] ? 1 : -1));
+      return `
+        <div class="space-y-3 animate-screen">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2"><i class="fa-solid fa-spa text-violet-600 text-sm"></i> My Wellbeing</h2>
@@ -7160,14 +7301,15 @@
             <button onclick="openWbModal()" aria-label="Add today's check-in" class="w-10 h-10 rounded-full bg-neuro-orange hover:bg-neuro-darkOrange text-white shadow-md flex items-center justify-center shrink-0"><i class="fa-solid fa-plus text-base"></i></button>
           </div>
 
-          <button onclick="openWbModal()" class="w-full text-left rounded-2xl p-3 border shadow-sm transition flex items-center gap-3 ${td ? 'bg-white border-neuro-border hover:border-neuro-orange' : 'bg-neuro-blush border-neuro-orange/30 hover:border-neuro-orange'}">
-            <div class="w-11 h-11 rounded-xl border flex items-center justify-center text-[24px] leading-none shrink-0 ${td ? td.cell : 'bg-white border-neuro-orange/30'}">${td ? td.emoji : '<i class="fa-solid fa-plus text-neuro-orange text-base"></i>'}</div>
-            <div class="flex-1 min-w-0">
-              <div class="text-[12.5px] font-bold text-neuro-ink">${td ? `Today you're feeling ${td.phrase}` : "You haven't checked in today"}</div>
-              <div class="text-[10.5px] text-neuro-muted">${td && t.coping ? `Coping: ${COPING_LABELS[t.coping - 1].toLowerCase()} · tap to change` : 'Tap to add a 30-second check-in'}</div>
-            </div>
-            <i class="fa-solid ${td ? 'fa-pen' : 'fa-chevron-right'} text-neuro-muted/60 text-xs shrink-0"></i>
-          </button>
+          <div class="space-y-1.5">
+            ${wbSectionTitle('Today')}
+            ${renderWbTodayCard()}
+          </div>
+
+          <div class="space-y-1.5">
+            ${wbSectionTitle('Quick coping tools')}
+            ${renderCopingToolsGrid()}
+          </div>
 
           ${tough >= 3 ? `
           <div class="p-3 rounded-2xl bg-neuro-tealLight border border-neuro-teal/30 shadow-[0_6px_18px_rgba(46,125,107,0.18)] space-y-2">
@@ -7181,56 +7323,45 @@
             ${renderSupportLinks()}
           </div>` : ''}
 
-          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">How you've been coping</h3>
-              <span class="text-[10px] text-neuro-muted">Last 7 days</span>
-            </div>
-            <div class="flex items-end gap-1.5">
-              ${week.map(d => {
-                const c = d.entry && d.entry.coping;
-                const tone = !c ? 'bg-gray-200' : c <= 2 ? 'bg-rose-300' : c === 3 ? 'bg-amber-300' : 'bg-neuro-teal/70';
-                return `<div class="flex-1 flex flex-col items-center gap-1">
-                  <div class="w-full h-16 flex items-end"><div class="w-full rounded-md ${tone}" style="height:${c ? Math.round((c / 5) * 64) : 5}px"></div></div>
-                  <span class="text-[9px] ${d.key === todayMoodKey() ? 'font-bold text-neuro-ink' : 'text-neuro-muted'}">${shortDayLabel(d.key)}</span>
-                </div>`;
-              }).join('')}
-            </div>
-            <div class="flex items-center justify-center gap-3 text-[9.5px] text-neuro-muted">
-              <span><span class="inline-block w-2 h-2 rounded-sm bg-rose-300 mr-1"></span>Struggling</span>
-              <span><span class="inline-block w-2 h-2 rounded-sm bg-amber-300 mr-1"></span>Getting by</span>
-              <span><span class="inline-block w-2 h-2 rounded-sm bg-neuro-teal/70 mr-1"></span>Coping well</span>
+          <div class="space-y-1.5">
+            ${wbSectionTitle('Past data')}
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openWbView('history')" class="text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange active:scale-[0.98] transition flex flex-col gap-2">
+                <div class="flex items-start justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center"><i class="fa-solid fa-chart-column"></i></div>
+                  <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-[10px] mt-1"></i>
+                </div>
+                <div class="leading-tight">
+                  <div class="text-[12.5px] font-bold text-neuro-ink">Check-ins &amp; Trends</div>
+                  <div class="text-[10.5px] text-neuro-muted">${logged} of 7 days logged</div>
+                </div>
+                ${renderCopingBars(true)}
+              </button>
+              <button onclick="openWbView('history'); scrollPhoneToId('wbGoodMoments')" class="text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange active:scale-[0.98] transition flex flex-col gap-2">
+                <div class="flex items-start justify-between">
+                  <div class="w-9 h-9 rounded-xl bg-neuro-amberLight text-amber-600 flex items-center justify-center"><i class="fa-solid fa-star"></i></div>
+                  <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-[10px] mt-1"></i>
+                </div>
+                <div class="leading-tight">
+                  <div class="text-[12.5px] font-bold text-neuro-ink">Good Moments</div>
+                  <div class="text-[10.5px] text-neuro-muted">${goods.length} saved</div>
+                </div>
+                <p class="text-[10.5px] text-neuro-ink/80 italic leading-snug line-clamp-2">${goods.length ? `"${escapeHtml(goods[0][1].good)}"` : 'Add one in your next check-in'}</p>
+              </button>
             </div>
           </div>
-
-          ${renderWbCalendarCard()}
 
           <div class="space-y-1.5">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink px-0.5">Quick coping tools</h3>
-            <div class="grid grid-cols-3 gap-2">
-              ${[
-                ['openBreathing()', 'fa-wind', '1-minute breathing', 'bg-neuro-tealLight text-neuro-teal'],
-                ['openGrounding()', 'fa-tree', '5-4-3-2-1 grounding', 'bg-sky-50 text-sky-700'],
-                ['openBreakIdeas()', 'fa-mug-hot', '10-minute break', 'bg-neuro-amberLight text-amber-700']
-              ].map(c => `
-                <button onclick="${c[0]}" class="bg-white rounded-2xl p-2.5 border border-neuro-border shadow-sm hover:border-neuro-orange flex flex-col items-center gap-1.5 text-center">
-                  <div class="w-9 h-9 rounded-xl ${c[3]} flex items-center justify-center"><i class="fa-solid ${c[1]}"></i></div>
-                  <span class="text-[10.5px] font-semibold text-neuro-ink leading-tight">${c[2]}</span>
-                </button>`).join('')}
-            </div>
+            ${wbSectionTitle('Support')}
+            <button onclick="openSupportModal()" class="w-full text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-headset"></i></div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[12.5px] font-bold text-neuro-ink">Talk to someone</div>
+                <div class="text-[10.5px] text-neuro-muted">Helplines and caregiver support groups</div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-xs shrink-0"></i>
+            </button>
           </div>
-
-          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i> Good Moments</h3>
-            <p class="text-[10.5px] text-neuro-muted leading-snug">Noticing the good parts of caregiving is linked to less distress for caregivers.</p>
-            ${goods.length ? goods.map(([key, e]) => `
-              <button onclick="openWbEntry('${key}')" class="w-full text-left p-2.5 rounded-xl bg-neuro-amberLight/60 border border-amber-200 hover:border-amber-400 transition">
-                <div class="text-[10px] font-semibold text-amber-800">${formatMoodDate(key)}</div>
-                <div class="text-[11.5px] text-neuro-ink leading-snug">${escapeHtml(e.good)}</div>
-              </button>`).join('') : '<p class="text-[11px] text-neuro-muted">Add a good moment in your next check-in.</p>'}
-          </div>
-
-          <button onclick="openSupportModal()" class="w-full py-2.5 rounded-xl bg-white border border-neuro-border text-[11.5px] font-semibold text-neuro-ink shadow-sm"><i class="fa-solid fa-headset mr-1 text-violet-600"></i>Talk to someone</button>
         </div>
       `;
     }
@@ -7399,8 +7530,6 @@
       const todayIdx = weekdayIndex(startOfToday());
       const ws = weekStart();
       const tasks = state.circleTasks;
-      const share = [...CIRCLE_MEMBERS.map(m => m.id), 'everyone', null].map(id => ({ id, n: tasks.filter(t => t.who === id).length })).filter(x => x.n);
-      const maxShare = Math.max(...share.map(x => x.n));
       const open = tasks.filter(t => !t.who && !t.done);
       const days = CG_DAY_NAMES.map((name, i) => {
         const date = new Date(ws); date.setDate(ws.getDate() + i);
@@ -7408,7 +7537,6 @@
       });
       return `
         <div class="space-y-3 animate-screen">
-          ${backLinkBtn("openHomeView('home')", 'Home')}
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2"><i class="fa-solid fa-people-roof text-sky-700 text-sm"></i> Care Circle</h2>
@@ -7477,17 +7605,6 @@
           </div>
 
           <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
-            <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink">Who's doing what</h3>
-            ${share.map(x => `
-              <div class="flex items-center gap-2">
-                <span class="w-20 text-[10.5px] font-semibold text-neuro-ink truncate">${memberName(x.id)}</span>
-                <div class="flex-1 h-2.5 rounded-full bg-gray-100 overflow-hidden"><div class="h-full rounded-full ${x.id ? (x.id === 'everyone' ? 'bg-neuro-ink' : memberById(x.id).color) : 'bg-amber-400'}" style="width:${(x.n / maxShare) * 100}%"></div></div>
-                <span class="w-4 text-right text-[10.5px] font-bold text-neuro-ink">${x.n}</span>
-              </div>`).join('')}
-            <button onclick="openArticleModal('cg-sci-4')" class="text-left text-[10.5px] text-neuro-muted leading-snug hover:text-neuro-ink">Research from Singapore shows that emotional support from family helps protect caregivers from strain. <span class="font-semibold text-neuro-orange">Read more →</span></button>
-          </div>
-
-          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
             <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink flex items-center gap-1.5"><i class="fa-solid fa-comments text-sky-700"></i> Family Check-ins</h3>
             ${state.circleMessages.slice(0, 4).map(msg => {
               const mine = msg.from === 'sarah';
@@ -7552,7 +7669,7 @@
         { id: 'ctg', icon: 'fa-graduation-cap', name: 'Caregivers Training Grant', by: 'Agency for Integrated Care', status: ok('Likely eligible'),
           text: '$400 in the first year, then $200 a year, to pay for approved caregiver courses. Family can share it, and helpers can use it too.',
           need: 'Dad is a Singapore Citizen aged 65 or above.',
-          url: 'https://www.aic.sg/financial-assistance/support-for-caregivers', action: { label: 'See courses', onclick: "state.programmeAudience='you'; state.cgProgrammeFilter='training'; switchTab('programmes')" } },
+          url: 'https://www.aic.sg/financial-assistance/support-for-caregivers', action: { label: 'See courses', onclick: "openCaregiverProgrammes('training')" } },
         { id: 'mdw', icon: 'fa-house-user', name: 'Helper Levy Concession', by: 'Ministry of Manpower', status: hasHelper ? ok('Likely eligible') : maybe('If you hire a helper'),
           text: 'Lowers the monthly helper levy from $300 to $60 when the household has someone aged 67 or above.',
           need: 'Dad is 72 and lives with you.', url: 'https://www.mom.gov.sg/levy-concession', helper: true },
@@ -7649,7 +7766,6 @@
         </div>`;
       return `
         <div class="space-y-3 animate-screen">
-          ${backLinkBtn("openHomeView('home')", 'Home')}
           <div>
             <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2"><i class="fa-solid fa-hand-holding-dollar text-emerald-700 text-sm"></i> Financial Help</h2>
             <p class="text-[11px] text-neuro-muted">Grants you may be able to claim, and what care costs each month.</p>
@@ -7906,15 +8022,15 @@
             <p class="text-[11px] text-neuro-muted">Synced from John's Fitbit Charge 6 · 4 mins ago</p>
           </div>
           ${renderSearchBar('dataSearchInput', state.dataSearch, 'Search, e.g. bedtime, mood, care hours', 'onDataSearch', 'clearDataSearch')}
-          <div id="dataResults" class="space-y-3">${renderDataResults()}</div>
-          <button onclick="openGPSummary()" class="w-full text-left rounded-2xl p-3.5 bg-white border border-neuro-orange/25 shadow-[0_6px_18px_rgba(224,122,83,0.18)] hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
+          <button onclick="openGPSummary()" class="w-full text-left rounded-2xl p-3.5 bg-white border border-neuro-orange/25 shadow-[0_6px_18px_rgba(225, 127, 59,0.18)] hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-neuro-orange shadow-sm flex items-center justify-center shrink-0"><i class="fa-solid fa-file-medical text-white text-[15px]"></i></div>
             <div class="flex-1 min-w-0">
-              <div class="font-display font-bold text-[13.5px] text-neuro-ink leading-tight">Care summary for his doctor</div>
-              <div class="text-[11px] text-neuro-ink leading-snug mt-0.5">Steps, sleep, mood and changes in one page</div>
+              <div class="font-display font-bold text-[13.5px] text-neuro-ink leading-tight">Care Summary</div>
+              <div class="text-[11px] text-neuro-ink leading-snug mt-0.5">Steps, sleep, mood and changes on one page</div>
             </div>
             <i class="fa-solid fa-chevron-right text-neuro-orange text-xs shrink-0"></i>
           </button>
+          <div id="dataResults" class="space-y-3">${renderDataResults()}</div>
         </div>`;
     }
 
@@ -8001,14 +8117,16 @@
       const counts = careWeekBehaviourCounts(14);
       const trig = {};
       careEntriesLastDays(14).forEach(d => { if (d.entry) d.entry.triggers.forEach(t => { trig[t] = (trig[t] || 0) + 1; }); });
-      const behaviours = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(id => `${behaviourById(id).label.toLowerCase()} (${counts[id]}×)`);
-      const triggers = Object.keys(trig).sort((a, b) => trig[b] - trig[a]).map(id => TRIGGERS.find(t => t.id === id).label.toLowerCase());
-      return { avgSteps, briskDays, avgEff, avgWaso, avgAsleep, lateNights, moodCounts, moodsLogged: moods.length, behaviours, triggers, careHours: careWeekHours() };
+      const behaviourList = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(id => ({ b: behaviourById(id), n: counts[id] }));
+      const triggerList = Object.keys(trig).sort((a, b) => trig[b] - trig[a]).map(id => TRIGGERS.find(t => t.id === id));
+      const behaviours = behaviourList.map(x => `${x.b.label.toLowerCase()} (${x.n}×)`);
+      const triggers = triggerList.map(t => t.label.toLowerCase());
+      return { avgSteps, briskDays, avgEff, avgWaso, avgAsleep, lateNights, moodCounts, moodsLogged: moods.length, behaviours, triggers, behaviourList, triggerList, careHours: careWeekHours() };
     }
 
     function gpSummaryText() {
       const s = gpSummaryData();
-      const q = (document.getElementById('gpQuestions') || {}).value || '';
+      const q = state.summaryQuestions || '';
       const lines = [
         `Care summary for John Tan (72), prepared by Sarah Tan (daughter)`,
         `Condition: ${state.profile.condition}. Frailty: ${state.profile.frailty}.`,
@@ -8022,51 +8140,98 @@
       return lines.join('\n');
     }
 
-    function openGPSummary() {
-      track('summary');
+    function openGPSummary(refresh) {
+      if (!refresh) track('summary');
       const s = gpSummaryData();
-      const row = (icon, cls, label, html) => `
-        <div class="flex items-start gap-2.5 py-2">
-          <div class="w-7 h-7 rounded-lg ${cls} flex items-center justify-center shrink-0"><i class="fa-solid ${icon} text-[11px]"></i></div>
-          <div class="min-w-0"><div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">${label}</div><div class="text-[11.5px] text-neuro-ink leading-snug">${html}</div></div>
+      const T = state.sleepTargets;
+      const stat = (value, label, tone) => `
+        <div class="rounded-xl ${tone} px-2 py-2 text-center">
+          <div class="font-display font-extrabold text-[15px] text-neuro-ink leading-tight">${value}</div>
+          <div class="text-[9.5px] font-semibold text-neuro-muted leading-tight mt-0.5">${label}</div>
         </div>`;
+      const section = (icon, tile, title, period, body) => `
+        <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-1.5">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg ${tile} flex items-center justify-center shrink-0"><i class="fa-solid ${icon} text-[11px]"></i></div>
+            <span class="flex-1 text-[12.5px] font-bold text-neuro-ink">${title}</span>
+            <span class="text-[10px] text-neuro-muted">${period}</span>
+          </div>
+          ${body}
+        </div>`;
+      const line = html => `<p class="text-[11.5px] text-neuro-ink leading-snug">${html}</p>`;
+      const chip = (html, cls) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10.5px] font-semibold ${cls}">${html}</span>`;
+      const doneDoc = state.summarySharedDoctor, doneCircle = state.summarySharedCircle;
+
       document.getElementById('phoneModalBadge').textContent = 'Care Summary';
       document.getElementById('phoneModalContent').innerHTML = `
         <div class="space-y-3 animate-screen">
-          <div>
-            <h3 class="font-display font-extrabold text-[16px] text-neuro-ink">Care summary for John's doctor</h3>
-            <p class="text-[11.5px] text-neuro-muted">John Tan, 72 · ${state.profile.condition} · ${new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-neuro-orange text-white flex items-center justify-center shadow-sm shrink-0"><i class="fa-solid fa-file-medical text-[17px]"></i></div>
+            <div class="min-w-0">
+              <h3 class="font-display font-extrabold text-[16px] text-neuro-ink leading-tight">Care Summary</h3>
+              <p class="text-[11px] text-neuro-muted leading-snug">John Tan, 72 · ${state.profile.condition}</p>
+              <p class="text-[10.5px] text-neuro-muted">${new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+            </div>
           </div>
-          <div class="bg-white rounded-2xl px-3 border border-neuro-border shadow-sm divide-y divide-neuro-border">
-            ${row('fa-shoe-prints', 'bg-neuro-blush text-neuro-deepOrange', 'Activity · last 7 days', `Average <strong>${s.avgSteps.toLocaleString()} steps</strong> a day (goal ${state.goalSteps.toLocaleString()}). Brisk pace on ${s.briskDays} of 7 days. Long sitting spell most afternoons, 1–3 PM.`)}
-            ${row('fa-moon', 'bg-indigo-50 text-indigo-700', 'Sleep · last 7 nights', `${formatDuration(s.avgAsleep)} asleep on average. Efficiency <strong>${s.avgEff}%</strong> (optimal about ${state.sleepTargets.efficiency}%). Awake ${s.avgWaso} min a night. Went to bed late on ${s.lateNights} nights.`)}
-            ${row('fa-face-smile', 'bg-neuro-tealLight text-neuro-teal', 'Mood · last 14 days', `${s.moodCounts.map(x => `${x.mo.emoji} ${x.mo.label} ${x.n}`).join(' · ')}`)}
-            ${row('fa-clipboard-list', 'bg-neuro-amberLight text-amber-700', 'Changes noticed · last 14 days', `${s.behaviours.length ? s.behaviours.join(', ') : 'None logged'}${s.triggers.length ? `<br><span class="text-neuro-muted">Common triggers: ${s.triggers.join(', ')}</span>` : ''}`)}
-            ${row('fa-clock', 'bg-sky-50 text-sky-700', 'Care given', `About ${fmtHours(s.careHours)} in the last 7 days`)}
+
+          <div class="grid grid-cols-3 gap-1.5">
+            ${stat(s.avgSteps.toLocaleString(), 'steps a day', 'bg-neuro-blush')}
+            ${stat(`${s.avgEff}%`, 'sleep efficiency', 'bg-indigo-50')}
+            ${stat(fmtHours(s.careHours), 'care this week', 'bg-neuro-amberLight')}
           </div>
+
+          ${section('fa-shoe-prints', 'bg-neuro-blush text-neuro-deepOrange', 'Activity', 'Last 7 days',
+            line(`Averages <strong>${s.avgSteps.toLocaleString()} steps</strong> a day (goal ${state.goalSteps.toLocaleString()}). Brisk pace on ${s.briskDays} of 7 days.`) +
+            line('Long sitting spell most afternoons, 1–3 PM.'))}
+
+          ${section('fa-moon', 'bg-indigo-50 text-indigo-700', 'Sleep', 'Last 7 nights',
+            line(`<strong>${formatDuration(s.avgAsleep)}</strong> asleep on average · efficiency <strong>${s.avgEff}%</strong> (optimal ~${T.efficiency}%).`) +
+            line(`Awake ${s.avgWaso} min a night. Went to bed late on ${s.lateNights} night${s.lateNights === 1 ? '' : 's'}.`))}
+
+          ${section('fa-face-smile', 'bg-neuro-tealLight text-neuro-teal', 'Mood', 'Last 14 days',
+            `<div class="flex flex-wrap gap-1.5">${s.moodCounts.map(x => chip(`<span class="text-[13px] leading-none">${x.mo.emoji}</span>${x.mo.label} · ${x.n}`, 'bg-white border-neuro-border text-neuro-ink')).join('')}</div>`)}
+
+          ${section('fa-clipboard-list', 'bg-neuro-amberLight text-amber-700', 'Changes noticed', 'Last 14 days',
+            (s.behaviourList.length
+              ? `<div class="flex flex-wrap gap-1.5">${s.behaviourList.map(x => chip(`${x.b.label} · ${x.n}×`, 'bg-neuro-amberLight border-amber-300 text-amber-900')).join('')}</div>`
+              : line('No changes logged.')) +
+            (s.triggerList.length ? `<p class="text-[10.5px] text-neuro-muted leading-snug pt-0.5"><span class="font-semibold text-neuro-ink">Common triggers:</span> ${s.triggerList.map(t => t.label.toLowerCase()).join(', ')}</p>` : ''))}
+
           <div class="space-y-1.5">
             <label for="gpQuestions" class="text-[12px] font-bold text-neuro-ink">Questions for the doctor <span class="font-normal text-neuro-muted">(optional)</span></label>
-            <textarea id="gpQuestions" rows="3" maxlength="300" placeholder="e.g. Should we be worried about the repeated questions?"
-                      class="w-full rounded-xl border border-neuro-border bg-white p-3 text-[12.5px] text-neuro-ink placeholder:text-neuro-muted/70 focus:outline-none focus:border-neuro-orange focus:ring-2 focus:ring-neuro-orange/20 resize-none"></textarea>
+            <textarea id="gpQuestions" rows="3" maxlength="300" oninput="state.summaryQuestions = this.value" placeholder="e.g. Should we be worried about the repeated questions?"
+                      class="w-full rounded-xl border border-neuro-border bg-white p-3 text-[12.5px] text-neuro-ink placeholder:text-neuro-muted/70 focus:outline-none focus:border-neuro-orange focus:ring-2 focus:ring-neuro-orange/20 resize-none">${escapeHtml(state.summaryQuestions || '')}</textarea>
           </div>
+
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="copyGPSummary()" class="py-2.5 rounded-xl bg-neuro-orange hover:bg-neuro-darkOrange text-white font-semibold text-xs shadow"><i class="fa-solid fa-copy mr-1"></i>Copy summary</button>
-            <button onclick="showPhoneToast('Shared with the Care Circle', 'Daniel and Auntie Mei can see this summary.')" class="py-2.5 rounded-xl bg-white border border-neuro-border text-neuro-ink font-semibold text-xs"><i class="fa-solid fa-people-roof mr-1 text-sky-700"></i>Share</button>
+            <button onclick="shareSummary('doctor')" class="py-2.5 rounded-xl font-semibold text-xs shadow ${doneDoc ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-neuro-orange hover:bg-neuro-darkOrange text-white'}">
+              <i class="fa-solid ${doneDoc ? 'fa-circle-check' : 'fa-user-doctor'} mr-1"></i>${doneDoc ? 'Sent to doctor' : 'Share with doctor'}
+            </button>
+            <button onclick="shareSummary('circle')" class="py-2.5 rounded-xl font-semibold text-xs ${doneCircle ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-white border border-neuro-border text-neuro-ink'}">
+              <i class="fa-solid ${doneCircle ? 'fa-circle-check' : 'fa-people-roof'} mr-1 ${doneCircle ? '' : 'text-sky-700'}"></i>${doneCircle ? 'Shared' : 'Share with Care Circle'}
+            </button>
           </div>
-          <p class="text-[10px] text-neuro-muted text-center leading-snug px-2">From his Fitbit, his mood check-ins and your Care Log. It does not replace a medical assessment.</p>
           <button onclick="closePhoneModal()" class="w-full py-2 rounded-xl bg-neuro-canvas text-neuro-ink font-semibold text-[11px] border border-neuro-border">Close</button>
         </div>`;
       document.getElementById('phoneModalContent').scrollTop = 0;
       document.getElementById('phoneModal').classList.remove('hidden');
     }
 
-    function copyGPSummary() {
-      const text = gpSummaryText();
-      const done = () => showPhoneToast('Summary copied', 'Paste it into a message or show it at his next appointment.');
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
-        else done();
-      } catch (e) { done(); }
+    // Prototype only: sharing is shown with a confirmation, nothing is sent
+    function shareSummary(to) {
+      const box = document.getElementById('gpQuestions');
+      if (box) state.summaryQuestions = box.value;
+      const content = document.getElementById('phoneModalContent');
+      const scroll = content.scrollTop;
+      if (to === 'doctor') {
+        state.summarySharedDoctor = true;
+        showPhoneToast("Shared with John's doctor", 'His care team at Queenstown Polyclinic can see it before his next visit.');
+      } else {
+        state.summarySharedCircle = true;
+        showPhoneToast('Shared with the Care Circle', 'Daniel and Auntie Mei can see this summary.');
+      }
+      openGPSummary(true);
+      document.getElementById('phoneModalContent').scrollTop = scroll;
     }
 
 
@@ -8124,10 +8289,16 @@
             <h2 class="font-display font-extrabold text-[17px] text-neuro-ink">Articles</h2>
             <p class="text-[12px] text-neuro-muted">Learn at your own pace, in a few minutes a day.</p>
           </div>
+          ${renderSearchBar('articleSearchInput', state.articleSearch, 'Search guides, research and posts', 'onArticleSearch', 'clearArticleSearch')}
+
+          <div id="articleSearchResults" class="space-y-2.5 ${state.articleSearch.trim() ? '' : 'hidden'}">${renderArticleSearchResults()}</div>
+
+          <div id="articleLanding" class="space-y-3 ${state.articleSearch.trim() ? 'hidden' : ''}">
           ${landingCard('guides', renderStoryScene('family'), 'Care Guides', 'Bite-sized lessons on talking, behaviour changes, safety and planning ahead',
             `<div class="flex items-center gap-2 pt-1"><div class="flex-1 h-1.5 rounded-full bg-neuro-blush overflow-hidden"><div class="h-full bg-neuro-orange rounded-full" style="width:${(done / total) * 100}%"></div></div><span class="text-[10px] font-semibold text-neuro-deepOrange">${done} of ${total} done</span></div>`)}
           ${landingCard('science', renderScienceBanner(), 'Scientific Evidence', 'What research says about caregiving, and about steps, sleep and mood for John')}
           ${landingCard('community', renderStoryScene('group'), 'Caregiver Community', 'Swap tips and encouragement with other caregivers in Singapore')}
+          </div>
         </div>`;
     }
 
@@ -8323,10 +8494,6 @@
             </div>
             <button onclick="openNewPostModal()" aria-label="New post" class="w-10 h-10 rounded-full bg-neuro-orange hover:bg-neuro-darkOrange text-white shadow-md flex items-center justify-center shrink-0"><i class="fa-solid fa-pen text-sm"></i></button>
           </div>
-          <div class="p-2.5 rounded-xl bg-neuro-tealLight border border-neuro-teal/25 flex items-start gap-2">
-            <i class="fa-solid fa-shield-heart text-neuro-teal text-[13px] mt-0.5"></i>
-            <p class="text-[11px] text-neuro-ink leading-snug">A moderator checks each post before it appears, and only first names are shown. Posts here are samples for this prototype.</p>
-          </div>
           <div class="no-scrollbar flex items-center gap-1 text-[10.5px] overflow-x-auto">
             ${['all', ...COMMUNITY_TOPICS].map(v => `
               <button onclick="state.communityTopic='${v}'; renderPhoneApp();" class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full font-semibold border transition ${t === v ? 'bg-neuro-ink text-white border-neuro-ink' : 'bg-white text-neuro-muted border-neuro-border'}">${v === 'all' ? 'All' : v}</button>`).join('')}
@@ -8441,6 +8608,45 @@
       if (state.articleView === 'science') return renderEvidenceScreen();
       if (state.articleView === 'community') return renderCommunityScreen();
       return renderArticlesLanding();
+    }
+
+    // ---- Search on the Articles landing page (guides, research, community posts) ----
+    function articleGroupLabel(icon, label, cls) {
+      return `<div class="flex items-center gap-1.5 pt-1 text-[10.5px] font-bold uppercase tracking-wider ${cls}"><i class="fa-solid ${icon}"></i><span>${label}</span></div>`;
+    }
+    function renderArticleSearchResults() {
+      const query = state.articleSearch || '';
+      if (!query.trim()) return '';
+      const guides = careGuides.filter(guideVisible).filter(g => matchesQuery(
+        [g.title, g.summary, g.why, g.topic, g.steps.join(' '), (g.avoid || []).join(' '), g.note || '', g.source, 'guide lesson', guideStageText(g)].join(' '), query));
+      const evidence = articlesCatalog.filter(a => a.category === 'science').filter(a => matchesQuery(
+        [a.shortTitle, a.shortSummary, a.title, a.person, a.journalOrMeta, (a.findings || []).join(' '), a.meaning || '', metricTheme(a.metric).label, 'research study evidence'].join(' '), query));
+      const posts = state.community.filter(p => matchesQuery(
+        [p.title, p.body, p.topic, p.author, p.relation, p.replies.map(r => r.text).join(' '), 'community post forum'].join(' '), query));
+      const total = guides.length + evidence.length + posts.length;
+      const q = escapeHtml(query.trim());
+      if (!total) return renderNoSearchResults(`No results for "${q}"`, 'Try words like bathing, sleep, money, support group or work.');
+      let html = renderSearchCount(total, 'article', query);
+      if (guides.length) html += articleGroupLabel('fa-book-open', 'Care Guides', 'text-amber-700') + guides.map(renderGuideCard).join('');
+      if (evidence.length) html += articleGroupLabel('fa-flask', 'Scientific Evidence', 'text-blue-800') + evidence.map(renderScienceCard).join('');
+      if (posts.length) html += articleGroupLabel('fa-comments', 'Caregiver Community', 'text-sky-700') + posts.map(renderPostCard).join('');
+      return html;
+    }
+    function refreshArticleSearch() {
+      const has = !!(state.articleSearch || '').trim();
+      const box = document.getElementById('articleSearchResults');
+      if (box) { box.innerHTML = renderArticleSearchResults(); box.classList.toggle('hidden', !has); }
+      const landing = document.getElementById('articleLanding');
+      if (landing) landing.classList.toggle('hidden', has);
+      const clearBtn = document.getElementById('articleSearchInputClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !state.articleSearch);
+    }
+    function onArticleSearch(value) { state.articleSearch = value; refreshArticleSearch(); }
+    function clearArticleSearch() {
+      state.articleSearch = '';
+      const input = document.getElementById('articleSearchInput');
+      if (input) { input.value = ''; input.focus(); }
+      refreshArticleSearch();
     }
 
 
@@ -8566,19 +8772,23 @@
       document.getElementById('phoneModal').classList.remove('hidden');
     }
 
-    function setProgrammeAudience(a) { state.programmeAudience = a; state.programmeView = 'list'; renderPhoneApp(); scrollPhoneTop(); }
+    function setProgrammeAudience(a) { state.programmeAudience = a; state.programmeView = 'list'; state.cgProgrammeView = 'list'; renderPhoneApp(); scrollPhoneTop(); }
+    // Jump straight to Programmes → For You (e.g. from Financial Help or My Wellbeing)
+    function openCaregiverProgrammes(filter) {
+      switchTab('programmes');
+      state.cgProgrammeFilter = filter || 'all';
+      setProgrammeAudience('you');
+    }
     function renderAudienceToggle() {
       const opt = (v, label, icon) => `
         <button onclick="setProgrammeAudience('${v}')" class="flex-1 py-2 rounded-xl text-[12px] font-bold transition flex items-center justify-center gap-1.5 ${state.programmeAudience === v ? 'bg-white text-neuro-ink shadow-sm' : 'text-neuro-muted'}">
           <i class="fa-solid ${icon} text-[11px] ${state.programmeAudience === v ? 'text-neuro-orange' : ''}"></i>${label}
         </button>`;
-      return `<div class="flex gap-1 p-1 rounded-2xl bg-neuro-peach/70 border border-neuro-border">${opt('you', 'For You', 'fa-hand-holding-heart')}${opt('john', 'For John', 'fa-person-cane')}</div>`;
+      return `<div class="flex gap-1 p-1 rounded-2xl bg-neuro-peach/70 border border-neuro-border">${opt('john', 'For John', 'fa-person-cane')}${opt('you', 'For You', 'fa-hand-holding-heart')}</div>`;
     }
 
     function renderCaregiverProgrammes() {
       const f = state.cgProgrammeFilter;
-      const list = caregiverProgrammesCatalog.filter(p => f === 'all' || p.type === f)
-        .sort((a, b) => (a.forHelper && !state.sarah.helper ? 1 : 0) - (b.forHelper && !state.sarah.helper ? 1 : 0) || (a.restricted ? 1 : 0) - (b.restricted ? 1 : 0));
       const count = v => caregiverProgrammesCatalog.filter(p => v === 'all' || p.type === v).length;
       const btn = (v, l) => `<button onclick="state.cgProgrammeFilter='${v}'; renderPhoneApp();" class="px-2 py-1 rounded-lg font-semibold transition ${f === v ? 'bg-neuro-orange text-white shadow-sm' : 'bg-white text-neuro-muted border border-neuro-border'}">${l} (${count(v)})</button>`;
       return `
@@ -8587,12 +8797,18 @@
           <h2 class="font-display font-extrabold text-base text-neuro-ink mt-0.5">Support &amp; Training for You</h2>
           <p class="text-[11px] text-neuro-muted">Meet other caregivers and build skills for the road ahead.</p>
         </div>
-        <button onclick="openArticleModal('cg-sci-2')" class="w-full text-left p-3 rounded-2xl bg-neuro-tealLight border border-neuro-teal/30 shadow-[0_6px_18px_rgba(46,125,107,0.15)] flex items-start gap-2.5">
-          <i class="fa-solid fa-lightbulb text-neuro-teal mt-0.5"></i>
-          <span class="flex-1 text-[11.5px] text-neuro-ink leading-snug">In a Singapore study, caregivers who took a course reported more positive moments in caring. <span class="font-semibold text-neuro-teal">Read more →</span></span>
+        <button onclick="openCgMatch()"
+                class="w-full text-left rounded-2xl p-3.5 bg-white border border-neuro-orange/25 shadow-[0_6px_18px_rgba(225, 127, 59,0.22)] hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-neuro-orange shadow-sm flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-white text-[15px]"></i></div>
+          <div class="flex-1 min-w-0">
+            <div class="font-display font-bold text-[13.5px] text-neuro-ink leading-tight">Find support for me</div>
+            <div class="text-[11px] text-neuro-ink leading-snug mt-0.5">Matched to your check-ins, care log and schedule</div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-neuro-orange text-xs shrink-0"></i>
         </button>
+        ${renderSearchBar('cgProgrammeSearchInput', state.cgProgrammeSearch, 'Search support and training, e.g. online, free', 'onCgProgrammeSearch', 'clearCgProgrammeSearch')}
         <div class="flex flex-wrap items-center gap-1 text-[10.5px]">${btn('all', 'All')}${btn('support', 'Support groups')}${btn('training', 'Training')}</div>
-        <div class="space-y-2.5">${list.map(renderCgProgrammeCard).join('')}</div>
+        <div id="cgProgrammeResults" class="space-y-2.5">${renderCgProgrammeResults()}</div>
         <button onclick="openHomeView('finance')" class="w-full text-left p-3 rounded-2xl bg-white border border-neuro-border shadow-sm hover:border-neuro-orange flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-coins"></i></div>
           <div class="flex-1 min-w-0"><div class="text-[12px] font-bold text-neuro-ink">Caregivers Training Grant</div><div class="text-[10.5px] text-neuro-muted">$400 in your first year to offset approved course fees</div></div>
@@ -8602,13 +8818,15 @@
 
     function renderCommunityProgrammesScreen() {
       if (state.programmeView === 'match') return renderProgrammeMatchScreen();
+      if (state.programmeAudience === 'you' && state.cgProgrammeView === 'match') return renderCgMatchScreen();
       if (state.programmeAudience === 'you') {
         return `<div class="space-y-3 animate-screen">${renderAudienceToggle()}${renderCaregiverProgrammes()}</div>`;
       }
       const base = renderCommunityProgrammesScreenBase()
         .replace('Community Programmes Near You', 'Community Programmes for John')
         .replace('Find programmes for me', 'Find programmes for John')
-        .replace('Matched to your health metrics', "Matched to John's steps, sleep and mood");
+        .replace('Matched to your health metrics', "Matched to John's steps, sleep and mood")
+        .replace('Search programmes, e.g. sleep, strength, mindfulness', 'Search programmes, e.g. sleep, strength');
       const nudge = `
           <button onclick="openGuideModal('g-refuse')" class="w-full text-left p-3 rounded-2xl bg-neuro-amberLight border border-amber-300 flex items-start gap-2.5">
             <i class="fa-solid fa-hand text-amber-700 mt-0.5"></i>
@@ -8620,6 +8838,467 @@
       return withToggle.slice(0, at) + nudge + withToggle.slice(at);
     }
 
+    // ---------------------------------------------------------------------
+    // FIND SUPPORT FOR ME: match caregiver support & training to Sarah's own
+    // check-ins, Care Log, work hours, helper, language and home address
+    // ---------------------------------------------------------------------
+    state.cgProgrammeView = 'list';
+
+    function getCaregiverNeeds() {
+      const week = wbLastDays(7).filter(d => d.entry);
+      const coping = week.map(d => d.entry.coping).filter(Boolean);
+      const counts = careWeekBehaviourCounts(14);
+      const behaviourTotal = Object.values(counts).reduce((a, b) => a + b, 0);
+      return {
+        tough: wbToughDays(),
+        avgCoping: coping.length ? coping.reduce((a, b) => a + b, 0) / coping.length : null,
+        behaviourTotal,
+        weekHours: careWeekHours(),
+        work: state.sarah.work, helper: state.sarah.helper, language: state.sarah.language
+      };
+    }
+
+    function scoreCgProgramme(prog, needs) {
+      if (prog.restricted || (prog.forHelper && !needs.helper)) return null;
+      let score = 0;
+      const personal = [], practical = [], caution = [];
+      const isSupport = prog.type === 'support';
+      const days = n => `${n} day${n === 1 ? '' : 's'}`;
+
+      // Sarah's own wellbeing and care load
+      if (isSupport && needs.tough >= 2) { score += 3; personal.push({ icon: 'fa-spa', text: `Talk with others who understand: you had ${days(needs.tough)} that felt tough this week` }); }
+      if (isSupport && /burnout|depression|anxiety/i.test(prog.audience) && needs.tough >= 3) { score += 2; personal.push({ icon: 'fa-heart', text: 'Made for caregivers who feel stressed or worn out' }); }
+      if (isSupport && needs.weekHours >= HEAVY_WEEK_HOURS) { score += 1; personal.push({ icon: 'fa-clock', text: `A break from a heavy week: ${fmtHours(needs.weekHours)} of care logged` }); }
+      if (!isSupport && !prog.forHelper && needs.behaviourTotal >= 3) { score += 3; personal.push({ icon: 'fa-clipboard-list', text: `Builds skills for behaviour changes: you logged ${needs.behaviourTotal} in the last 2 weeks` }); }
+      if (!isSupport && !prog.forHelper) { score += 1; practical.push({ icon: 'fa-graduation-cap', text: 'Caregiver training is linked to more positive moments in caring' }); }
+      if (prog.forHelper && needs.helper) { score += 2; personal.push({ icon: 'fa-house-user', text: 'Helps your helper care for Dad with confidence' }); }
+
+      // Fits around work, budget, language and home
+      if (/online/i.test(prog.format) && needs.work === 'full') { score += 2; practical.push({ icon: 'fa-laptop', text: 'Online sessions fit around full-time work' }); }
+      if (/one 4-hour|one-day/i.test(prog.schedule) && needs.work === 'full') { score += 1; practical.push({ icon: 'fa-calendar-day', text: 'A single short course, easier to fit in' }); }
+      if (/8 weeks|8-week/i.test(`${prog.schedule} ${prog.tagline}`) && needs.work === 'full') { score -= 0.5; caution.push({ icon: 'fa-circle-info', text: 'Runs weekly for 8 weeks, so check it fits your work hours' }); }
+      if (prog.cost === 'Free') { score += 1.5; practical.push({ icon: 'fa-tag', text: 'Free to join' }); }
+      if (prog.subsidy) { score += 1; practical.push({ icon: 'fa-coins', text: 'The Caregivers Training Grant can offset the fee' }); }
+      const lang = { '中文': 'Mandarin', 'Melayu': 'Malay', 'தமிழ்': 'Tamil' }[needs.language];
+      if (lang && prog.languages && prog.languages.includes(lang)) { score += 2; practical.unshift({ icon: 'fa-language', text: `Available in ${lang}` }); }
+      if (prog.distanceKm != null && prog.distanceKm <= 8) { score += 1; practical.push({ icon: 'fa-location-dot', text: `${prog.distanceKm} km from home in Queenstown` }); }
+      if (prog.distanceKm != null && prog.distanceKm > 12) { score -= 1.5; caution.push({ icon: 'fa-circle-info', text: `About ${prog.distanceKm} km from home` }); }
+
+      return { prog, score, reasons: [...personal, ...practical].slice(0, 3).concat(caution.slice(0, 1)) };
+    }
+
+    // 1–2 support groups and 1–2 courses, depending on how Sarah has been doing
+    function getCgMatches() {
+      const needs = getCaregiverNeeds();
+      const scored = caregiverProgrammesCatalog.map(p => scoreCgProgramme(p, needs)).filter(Boolean);
+      const byScore = (a, b) => (b.score - a.score) || ((a.prog.distanceKm ?? 99) - (b.prog.distanceKm ?? 99));
+      const support = scored.filter(x => x.prog.type === 'support').sort(byScore);
+      const training = scored.filter(x => x.prog.type === 'training').sort(byScore);
+      const picks = [...support.slice(0, needs.tough >= 2 ? 2 : 1), ...training.slice(0, needs.behaviourTotal >= 3 ? 2 : 1)];
+      return { needs, picks: picks.sort(byScore) };
+    }
+
+    function openCgMatch() { state.cgProgrammeView = 'match'; track('programmes'); renderPhoneApp(); scrollPhoneTop(); }
+    function closeCgMatch() { state.cgProgrammeView = 'list'; renderPhoneApp(); scrollPhoneTop(); }
+
+    function renderCgMatchScreen() {
+      const { needs, picks } = getCgMatches();
+      const chips = [
+        `${needs.tough} tough day${needs.tough === 1 ? '' : 's'} this week`,
+        `${needs.behaviourTotal} behaviour change${needs.behaviourTotal === 1 ? '' : 's'} logged`,
+        `${fmtHours(needs.weekHours)} of care this week`,
+        WORK_LABELS[needs.work]
+      ];
+      return `
+        <div class="space-y-3 animate-screen">
+          ${backLinkBtn('closeCgMatch()', 'Support &amp; training')}
+          <div>
+            <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-neuro-orange text-sm"></i> Recommended for You
+            </h2>
+            <p class="text-[11px] text-neuro-muted">Matched to your wellbeing check-ins, Care Log, work hours and home address.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${chips.map(c => `<span class="px-2 py-0.5 rounded-full bg-neuro-canvas border border-neuro-border text-[10.5px] font-semibold text-neuro-ink">${c}</span>`).join('')}
+          </div>
+          <div class="space-y-2.5">
+            ${picks.map((m, i) => `
+              <button onclick="openCgProgrammeModal('${m.prog.id}')"
+                      class="w-full text-left bg-white rounded-2xl p-3 border ${i === 0 ? 'border-neuro-orange/50 shadow-md' : 'border-neuro-border shadow-sm'} hover:border-neuro-orange active:scale-[0.99] transition space-y-2.5">
+                <div class="flex items-center gap-3">
+                  ${renderProgrammeThumb(m.prog)}
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    ${i === 0 ? '<span class="inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-neuro-orange text-white">Top match</span>' : ''}
+                    <div class="space-y-0.5">
+                      <h3 class="font-display font-bold text-xs sm:text-sm text-neuro-ink leading-snug">${m.prog.name}</h3>
+                      <p class="text-[11px] text-neuro-ink/80 leading-snug">${m.prog.tagline}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1">
+                      ${m.prog.type === 'support'
+                        ? '<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border bg-neuro-tealLight text-neuro-teal border-neuro-teal/30"><i class="fa-solid fa-people-group mr-0.5"></i>Support group</span>'
+                        : '<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full border bg-sky-50 text-sky-700 border-sky-200"><i class="fa-solid fa-graduation-cap mr-0.5"></i>Training</span>'}
+                      <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-white text-neuro-ink border border-neuro-border">${m.prog.format}</span>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-xs shrink-0"></i>
+                </div>
+                <div class="bg-neuro-canvas rounded-xl border border-neuro-border p-2.5 space-y-1.5">
+                  <div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">Why it suits you</div>
+                  ${m.reasons.map(r => `
+                    <div class="flex items-start gap-2 text-[11px] leading-snug ${r.icon === 'fa-circle-info' ? 'text-amber-800' : 'text-neuro-ink'}">
+                      <i class="fa-solid ${r.icon} ${r.icon === 'fa-circle-info' ? 'text-amber-600' : 'text-neuro-teal'} w-3.5 text-center mt-0.5 text-[10px]"></i>
+                      <span>${r.text}</span>
+                    </div>`).join('')}
+                </div>
+              </button>`).join('')}
+          </div>
+          <p class="text-[10px] text-neuro-muted text-center leading-snug px-3">
+            These are suggestions only. Most of these programmes are made for caregivers of people with dementia. As Dad has MCI, check with the organiser that you can join.
+          </p>
+        </div>`;
+    }
+
+    // ---- Search in Programmes → For You ----
+    function cgProgrammeSearchText(p) {
+      return [p.name, p.tagline, p.org, p.venue, p.format, p.schedule, p.audience, p.description, p.cost || '', p.subsidy || '', p.languages || '',
+        p.type === 'support' ? 'support group peer talk share' : 'training course workshop class learn skills', p.forHelper ? 'helper maid domestic worker' : ''].join(' ');
+    }
+    function renderCgProgrammeResults() {
+      const f = state.cgProgrammeFilter;
+      const query = state.cgProgrammeSearch || '';
+      const helperLast = p => (p.forHelper && !state.sarah.helper ? 1 : 0);
+      const matches = caregiverProgrammesCatalog.filter(p => matchesQuery(cgProgrammeSearchText(p), query))
+        .sort((a, b) => helperLast(a) - helperLast(b) || (a.restricted ? 1 : 0) - (b.restricted ? 1 : 0));
+      const visible = matches.filter(p => f === 'all' || p.type === f);
+      const other = matches.length - visible.length;
+      const q = escapeHtml(query.trim());
+      let html = query.trim() && visible.length ? renderSearchCount(visible.length, 'programme', query) : '';
+      if (visible.length) html += visible.map(renderCgProgrammeCard).join('');
+      else if (other) html += renderNoSearchResults(`No matches for "${q}" in ${f === 'support' ? 'Support groups' : 'Training'}`, `We found ${other} in the other group.`);
+      else html += renderNoSearchResults(`No results for "${q}"`, 'Try words like online, free, Mandarin, course or Changi.');
+      if (query.trim() && other) html += renderShowMoreMatches(other, `Show ${other} more match${other === 1 ? '' : 'es'}`, "state.cgProgrammeFilter='all'; renderPhoneApp();");
+      return html;
+    }
+    function refreshCgProgrammeResults() {
+      const box = document.getElementById('cgProgrammeResults');
+      if (box) box.innerHTML = renderCgProgrammeResults();
+      const clearBtn = document.getElementById('cgProgrammeSearchInputClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !state.cgProgrammeSearch);
+    }
+    function onCgProgrammeSearch(value) { state.cgProgrammeSearch = value; refreshCgProgrammeResults(); }
+    function clearCgProgrammeSearch() {
+      state.cgProgrammeSearch = '';
+      const input = document.getElementById('cgProgrammeSearchInput');
+      if (input) { input.value = ''; input.focus(); }
+      refreshCgProgrammeResults();
+    }
+
+
+    // ---------------------------------------------------------------------
+    // CAREGIVER: HOME SEARCH (one box that searches the whole app)
+    // ---------------------------------------------------------------------
+
+    const SEARCH_GROUP_LIMIT = 4;
+
+    // Every searchable thing: { group, title, sub, icon, tile, text, go }
+    function homeSearchIndex() {
+      const items = [];
+      const add = (group, title, sub, icon, tile, text, go) => items.push({ group, title, sub, icon, tile, text: `${title} ${sub} ${text || ''}`, go });
+
+      // Pages and tools in the app
+      [
+        ['Care Circle', 'Share tasks and check-ins with family', 'fa-people-roof', 'bg-sky-50 text-sky-700', 'family calendar tasks daniel auntie mei help share load schedule invite', "openHomeView('circle')"],
+        ['Ask the family for help', 'Send a request to the Care Circle', 'fa-hand-holding-heart', 'bg-sky-50 text-sky-700', 'help break cover weekend family request', "openHomeView('circle'); openAskHelpModal()"],
+        ['Financial Help', 'Grant checker and monthly care costs', 'fa-hand-holding-dollar', 'bg-emerald-50 text-emerald-700', 'money grants subsidy subsidies costs expenses budget scheme schemes', "openHomeView('finance')"],
+        ['Planning ahead: LPA and ACP', 'Lasting Power of Attorney and care wishes', 'fa-file-signature', 'bg-slate-100 text-slate-700', 'lpa lasting power of attorney acp advance care planning legal will decisions capacity', "openHomeView('finance')"],
+        ['Add a care cost', 'Track what you spend on care', 'fa-receipt', 'bg-emerald-50 text-emerald-700', 'cost expense spend money taxi medicine receipt', "openHomeView('finance'); openCostModal()"],
+        ['My Wellbeing', 'Your check-ins, coping and good moments', 'fa-spa', 'bg-violet-50 text-violet-700', 'stress stressed mood feelings tired burnout overwhelmed self-care coping', "openHomeView('wellbeing')"],
+        ['My check-in', 'How are you holding up today?', 'fa-face-smile', 'bg-violet-50 text-violet-700', 'mood feeling check in stress tired', 'openWbModal()'],
+        ['1-minute breathing', 'A quick calming exercise', 'fa-wind', 'bg-neuro-tealLight text-neuro-teal', 'breathe breathing calm relax anxiety stress', 'openBreathing()'],
+        ['5-4-3-2-1 grounding', 'Bring your attention back to now', 'fa-tree', 'bg-sky-50 text-sky-700', 'grounding anxiety worry calm', 'openGrounding()'],
+        ['Talk to someone', 'Helplines and support groups', 'fa-headset', 'bg-violet-50 text-violet-700', 'helpline hotline call phone counsellor mindline samaritans crisis talk support 1771 1767 6377 0700', 'openSupportModal()'],
+        ["Log today's care", 'Behaviour changes, triggers and care hours', 'fa-clipboard-list', 'bg-neuro-amberLight text-amber-700', 'care log behaviour behavior changes triggers hours diary record', 'openCareLogModal()'],
+        ['Care Summary', "One page of John's steps, sleep, mood and changes", 'fa-file-medical', 'bg-neuro-blush text-neuro-deepOrange', 'doctor gp polyclinic appointment summary report clinic', "switchTab('data'); openGPSummary()"],
+        ['Send Dad a message', 'Encourage John from your phone', 'fa-paper-plane', 'bg-neuro-blush text-neuro-deepOrange', 'message text encourage note lonely', "clearHomeSearch(); setTimeout(() => { const el = document.getElementById('cgMessageInput'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }, 50)"],
+        ['My Caregiving Profile', 'Work, helper and language', 'fa-sliders', 'bg-neuro-blush text-neuro-deepOrange', 'profile setup personalise work helper language', "switchTab('profile'); openCaregivingProfileModal()"],
+        ['Settings', 'Notifications, text size and app usage', 'fa-gear', 'bg-gray-100 text-neuro-muted', 'settings notifications reminders alerts text size font privacy usage', "switchTab('profile'); openSettings()"]
+      ].forEach(([t, s, i, tile, k, go]) => add('Pages & tools', t, s, i, tile, k, go));
+
+      // John's health data
+      metricCardDefs.forEach(d => {
+        const g = DATA_GROUP_STYLE[d.metric];
+        add("John's health", d.metric === 'care' ? d.title : `John's ${d.title}`, g.label, d.icon, g.tile, `john ${d.keywords}`,
+          `switchTab('data'); openDataMetric('${d.id}')`);
+      });
+
+      // Grants and schemes
+      getSchemes().forEach(sc => add('Grants & schemes', sc.name, sc.by, sc.icon, 'bg-emerald-50 text-emerald-700', `${sc.text} grant money subsidy financial`, "openHomeView('finance')"));
+
+      // Care guides
+      careGuides.filter(guideVisible).forEach(g => add('Care guides', g.title, `${g.topic} · ${g.minutes} min`, g.icon, 'bg-neuro-amberLight text-amber-700',
+        `${g.summary} ${g.why} ${g.steps.join(' ')} guide lesson`, `openGuideModal('${g.id}')`));
+
+      // Support & training for Sarah, then programmes for John
+      caregiverProgrammesCatalog.forEach(p => add('Support & training for you', p.name, p.tagline, p.type === 'support' ? 'fa-people-group' : 'fa-graduation-cap', 'bg-neuro-tealLight text-neuro-teal',
+        `${p.org} ${p.venue} ${p.audience} ${p.description} ${p.type === 'support' ? 'support group' : 'training course'} caregiver`, `openCgProgrammeModal('${p.id}')`));
+      communityProgrammesCatalog.forEach(p => add('Programmes for John', p.name, p.tagline, p.icon, 'bg-neuro-blush text-neuro-deepOrange',
+        programmeSearchText(p), `openProgrammeDetailsModal('${p.id}')`));
+
+      // Research
+      articlesCatalog.filter(a => a.category === 'science').forEach(a => add('Research', a.shortTitle, a.person, a.icon, metricTheme(a.metric).pill.split(' ').slice(0, 2).join(' '),
+        `${a.shortSummary} ${a.title} ${a.metric} study research evidence`, `openArticleModal('${a.id}')`));
+
+      // Community posts
+      state.community.forEach(p => add('Caregiver community', p.title, `${p.author} · ${p.topic}`, 'fa-comments', 'bg-sky-50 text-sky-700',
+        `${p.body} ${p.replies.map(r => r.text).join(' ')} community forum post`, `switchTab('articles'); openArticleList('community'); openPostModal('${p.id}')`));
+
+      return items;
+    }
+
+    // Grouped result rows, shared by the Home and Resources search boxes
+    function renderGroupedResults(matches, query, expandedKey, refreshFn) {
+      const groups = [];
+      matches.forEach(m => { let g = groups.find(x => x.name === m.group); if (!g) groups.push(g = { name: m.group, items: [] }); g.items.push(m); });
+      return renderSearchCount(matches.length, 'result', query) + groups.map(g => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between px-0.5 pt-1">
+            <span class="text-[10.5px] font-bold uppercase tracking-wider text-neuro-muted">${g.name}</span>
+            ${g.items.length > SEARCH_GROUP_LIMIT ? `<span class="text-[10px] text-neuro-muted">${g.items.length} found</span>` : ''}
+          </div>
+          ${g.items.slice(0, g.name === state[expandedKey] ? g.items.length : SEARCH_GROUP_LIMIT).map(it => `
+            <button onclick="track('search'); ${it.go.replace(/"/g, '&quot;')}" class="w-full text-left bg-white rounded-xl p-2.5 border border-neuro-border shadow-sm hover:border-neuro-orange transition flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg ${it.tile} flex items-center justify-center shrink-0"><i class="fa-solid ${it.icon} text-[12px]"></i></div>
+              <div class="flex-1 min-w-0 leading-tight">
+                <div class="text-[12px] font-semibold text-neuro-ink truncate">${it.title}</div>
+                <div class="text-[10.5px] text-neuro-muted truncate">${it.sub}</div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-[10px] shrink-0"></i>
+            </button>`).join('')}
+          ${g.items.length > SEARCH_GROUP_LIMIT && g.name !== state[expandedKey] ? `<button onclick="state.${expandedKey}='${g.name.replace(/'/g, "\\'")}'; ${refreshFn}()" class="w-full py-1.5 text-[11px] font-semibold text-neuro-orange">Show all ${g.items.length} →</button>` : ''}
+        </div>`).join('');
+    }
+
+    function renderHomeSearchResults() {
+      const query = state.homeSearch || '';
+      if (!query.trim()) return '';
+      const matches = homeSearchIndex().filter(it => matchesQuery(it.text, query));
+      if (!matches.length) return renderNoSearchResults(`No results for "${escapeHtml(query.trim())}"`, 'Try words like grants, sleep, support group, bathing or doctor.');
+      return renderGroupedResults(matches, query, 'homeSearchExpanded', 'refreshHomeSearch');
+    }
+
+    // ---- Resources search: articles, programmes and financial help only ----
+    const RESOURCE_GROUPS = ['Care guides', 'Research', 'Caregiver community', 'Support & training for you', 'Programmes for John', 'Grants & schemes'];
+    const RESOURCE_PAGES = ['Financial Help', 'Add a care cost', 'Planning ahead: LPA and ACP'];
+    function renderResourceSearchResults() {
+      const query = state.resourceSearch || '';
+      if (!query.trim()) return '';
+      const order = g => (g === 'Financial Help' ? RESOURCE_GROUPS.length : RESOURCE_GROUPS.indexOf(g));
+      const matches = homeSearchIndex()
+        .filter(it => RESOURCE_GROUPS.includes(it.group) || (it.group === 'Pages & tools' && RESOURCE_PAGES.includes(it.title)))
+        .filter(it => matchesQuery(it.text, query))
+        .map(it => (it.group === 'Pages & tools' ? { ...it, group: 'Financial Help' } : it))
+        .sort((a, b) => order(a.group) - order(b.group));
+      if (!matches.length) return renderNoSearchResults(`No results for "${escapeHtml(query.trim())}"`, 'Try words like bathing, support group, online, grant or LPA.');
+      return renderGroupedResults(matches, query, 'resourceSearchExpanded', 'refreshResourceSearch');
+    }
+    function refreshResourceSearch() {
+      const has = !!(state.resourceSearch || '').trim();
+      const box = document.getElementById('resourceSearchResults');
+      if (box) { box.innerHTML = renderResourceSearchResults(); box.classList.toggle('hidden', !has); }
+      const cards = document.getElementById('resourceCards');
+      if (cards) cards.classList.toggle('hidden', has);
+      const clearBtn = document.getElementById('resourceSearchInputClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !state.resourceSearch);
+    }
+    function onResourceSearch(value) { state.resourceSearch = value; state.resourceSearchExpanded = null; refreshResourceSearch(); }
+    function clearResourceSearch() {
+      state.resourceSearch = ''; state.resourceSearchExpanded = null;
+      const input = document.getElementById('resourceSearchInput');
+      if (input) { input.value = ''; input.focus(); }
+      refreshResourceSearch();
+    }
+
+    function refreshHomeSearch() {
+      const has = !!(state.homeSearch || '').trim();
+      const box = document.getElementById('homeSearchResults');
+      if (box) { box.innerHTML = renderHomeSearchResults(); box.classList.toggle('hidden', !has); }
+      const body = document.getElementById('homeBody');
+      if (body) body.classList.toggle('hidden', has);
+      const clearBtn = document.getElementById('homeSearchInputClear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !state.homeSearch);
+    }
+    function onHomeSearch(value) { state.homeSearch = value; state.homeSearchExpanded = null; refreshHomeSearch(); }
+    function clearHomeSearch() {
+      state.homeSearch = ''; state.homeSearchExpanded = null;
+      const input = document.getElementById('homeSearchInput');
+      if (input) input.value = '';
+      refreshHomeSearch();
+    }
+
+
+    // ---------------------------------------------------------------------
+    // CAREGIVER: BOTTOM TABS
+    // Home · John's Health (Health Data, Care Circle) · Resources (Articles,
+    // Programmes, Financial Help) · My Wellbeing · My Profile
+    // ---------------------------------------------------------------------
+
+    const CG_TABS = [
+      { id: 'home',      icon: 'fa-house',            label: 'Home' },
+      { id: 'health',    icon: 'fa-heart-pulse',      label: "John's Health" },
+      { id: 'resources', icon: 'fa-book-open-reader', label: 'Resources' },
+      { id: 'wellbeing', icon: 'fa-spa',              label: 'My Wellbeing' },
+      { id: 'profile',   icon: 'fa-user',             label: 'My Profile' }
+    ];
+    const HEALTH_SECTIONS = [['data', 'Health Data', 'fa-chart-simple'], ['circle', 'Care Circle', 'fa-people-roof']];
+
+    // Older names used by links around the app → new tab and section
+    const NAV_ALIASES = {
+      data: ['health', 'data'], circle: ['health', 'circle'],
+      articles: ['resources', 'articles'], programmes: ['resources', 'programmes'], finance: ['resources', 'finance']
+    };
+
+    function resetHealthSection(sec) {
+      if (sec === 'data') { state.dataView = 'home'; state.dataMetricId = null; state.dataSearch = ''; track('data'); }
+      if (sec === 'circle') track('circle');
+    }
+    function resetResourceSection(sec) {
+      if (sec === 'home') { state.resourceSearch = ''; state.resourceSearchExpanded = null; }
+      if (sec === 'articles') { state.articleView = 'home'; state.articleSearch = ''; }
+      if (sec === 'programmes') { state.programmeView = 'list'; state.cgProgrammeView = 'list'; state.programmeAudience = 'john'; state.cgProgrammeSearch = ''; track('programmes'); }
+      if (sec === 'finance') track('finance');
+    }
+
+    function goTo(tab, section) {
+      state.tab = tab;
+      if (tab === 'home') { state.homeCarouselIndex = 0; state.homeSearch = ''; }
+      if (tab === 'health') { state.healthSection = section || 'data'; resetHealthSection(state.healthSection); }
+      if (tab === 'resources') { state.resourceSection = section || 'home'; resetResourceSection(state.resourceSection); }
+      if (tab === 'wellbeing') { state.wbView = 'home'; track('wellbeing'); }
+      if (tab === 'profile') state.profileView = 'home';
+      closePhoneModal();
+      if (state.slideshow) closeSlideshow();
+      renderPhoneApp();
+      scrollPhoneTop();
+    }
+
+    function switchTab(name) {
+      const alias = NAV_ALIASES[name];
+      if (alias) goTo(alias[0], alias[1]); else goTo(name);
+    }
+    function openHomeView(view) {
+      if (view === 'wellbeing') goTo('wellbeing');
+      else if (NAV_ALIASES[view]) goTo(NAV_ALIASES[view][0], NAV_ALIASES[view][1]);
+      else goTo('home');
+    }
+
+    function setHealthSection(sec) { state.healthSection = sec; resetHealthSection(sec); renderPhoneApp(); scrollPhoneTop(); }
+    function setResourceSection(sec) { state.resourceSection = sec; resetResourceSection(sec); renderPhoneApp(); scrollPhoneTop(); }
+
+    function renderSectionTabs(items, active, fn) {
+      return `
+        <div class="flex items-stretch border-b border-neuro-border">
+          ${items.map(([id, label, icon]) => `
+            <button onclick="${fn}('${id}')" aria-current="${active === id ? 'page' : 'false'}"
+                    class="flex-1 pt-1 pb-2 -mb-px border-b-2 text-[12px] font-bold whitespace-nowrap flex items-center justify-center gap-1.5 transition ${active === id ? 'text-neuro-deepOrange border-neuro-orange' : 'text-neuro-muted border-transparent hover:text-neuro-ink'}">
+              <i class="fa-solid ${icon} text-[11px]"></i>${label}
+            </button>`).join('')}
+        </div>`;
+    }
+
+    // John's Health: Health Data (metrics, Care Log, Care Summary) and Care Circle
+    function renderHealthTab() {
+      const sec = state.healthSection;
+      const atTop = sec === 'circle' || (state.dataView === 'home' && !state.dataMetricId);
+      const body = sec === 'circle' ? renderCareCircleScreen() : renderDataScreen();
+      return atTop ? `<div class="space-y-3">${renderSectionTabs(HEALTH_SECTIONS, sec, 'setHealthSection')}${body}</div>` : body;
+    }
+
+    // Resources: a landing page with a search bar and three cards (Articles, Programmes, Financial Help)
+    function renderResourceBanner(kind) {
+      const look = {
+        articles:   { grad: 'from-[#F8D58E] via-[#F0B65E] to-[#E0953A]', main: 'fa-book-open', mainCls: 'text-amber-600', mini: ['fa-flask', 'fa-comments', 'fa-lightbulb'] },
+        programmes: { grad: 'from-[#8FD3C1] via-[#5DB39D] to-[#2E7D6B]', main: 'fa-people-group', mainCls: 'text-neuro-teal', mini: ['fa-person-walking', 'fa-graduation-cap', 'fa-hand-holding-heart'] },
+        finance:    { grad: 'from-[#9EDDB8] via-[#5FBF8C] to-[#2F8F5E]', main: 'fa-hand-holding-dollar', mainCls: 'text-emerald-700', mini: ['fa-coins', 'fa-receipt', 'fa-file-signature'] }
+      }[kind];
+      return `
+        <div class="relative w-full h-full overflow-hidden bg-gradient-to-br ${look.grad} flex items-center justify-center gap-3">
+          <span class="absolute -left-6 -bottom-8 w-24 h-24 rounded-full bg-white/10"></span>
+          <span class="absolute -right-5 -top-8 w-20 h-20 rounded-full bg-white/10"></span>
+          <div class="relative w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center"><i class="fa-solid ${look.main} ${look.mainCls} text-xl"></i></div>
+          <div class="relative flex gap-1.5">
+            ${look.mini.map(ic => `<span class="w-8 h-8 rounded-xl bg-white/85 flex items-center justify-center"><i class="fa-solid ${ic} text-[12px] ${look.mainCls}"></i></span>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderResourcesLanding() {
+      const guides = careGuides.filter(guideVisible).length;
+      const studies = articlesCatalog.filter(a => a.category === 'science').length;
+      const likely = getSchemes().filter(sc => sc.status.tone === 'good').length;
+      const card = (sec, title, sub, meta) => `
+        <button onclick="setResourceSection('${sec}')"
+                class="w-full text-left bg-white rounded-2xl border border-neuro-border shadow-sm overflow-hidden hover:border-neuro-orange active:scale-[0.99] transition">
+          <div class="h-24 w-full">${renderResourceBanner(sec)}</div>
+          <div class="p-3.5 flex items-center gap-3">
+            <div class="flex-1 min-w-0 space-y-1">
+              <h3 class="font-display font-extrabold text-[15px] text-neuro-ink">${title}</h3>
+              <p class="text-[12px] text-neuro-muted leading-snug">${sub}</p>
+              <p class="text-[10.5px] font-semibold text-neuro-deepOrange">${meta}</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-xs shrink-0"></i>
+          </div>
+        </button>`;
+      const has = !!(state.resourceSearch || '').trim();
+      return `
+        <div class="space-y-3 animate-screen">
+          <div>
+            <h2 class="font-display font-extrabold text-[17px] text-neuro-ink">Resources</h2>
+            <p class="text-[12px] text-neuro-muted">Learn, find support and check what help you can get.</p>
+          </div>
+          ${renderSearchBar('resourceSearchInput', state.resourceSearch || '', 'Search articles, programmes and grants', 'onResourceSearch', 'clearResourceSearch')}
+          <div id="resourceSearchResults" class="space-y-2 ${has ? '' : 'hidden'}">${renderResourceSearchResults()}</div>
+          <div id="resourceCards" class="space-y-3 ${has ? 'hidden' : ''}">
+            ${card('articles', 'Articles', 'Care guides, research and the caregiver community', `${guides} guides · ${studies} studies · ${state.community.length} posts`)}
+            ${card('programmes', 'Programmes', 'Community programmes for John, and support and training for you', `${communityProgrammesCatalog.length} for John · ${caregiverProgrammesCatalog.length} for you`)}
+            ${card('finance', 'Financial Help', 'Grants you may claim, care costs and planning ahead', `${likely} grant${likely === 1 ? '' : 's'} likely · $${costMonthTotal().toLocaleString()} spent this month`)}
+          </div>
+        </div>`;
+    }
+
+    function renderResourcesTab() {
+      const sec = state.resourceSection;
+      if (sec === 'home') return renderResourcesLanding();
+      const atTop = sec === 'finance'
+        || (sec === 'articles' && state.articleView === 'home')
+        || (sec === 'programmes' && state.programmeView === 'list' && state.cgProgrammeView === 'list');
+      const body = sec === 'articles' ? renderPatientArticlesScreen() : sec === 'programmes' ? renderCommunityProgrammesScreen() : renderFinanceScreen();
+      return atTop ? `<div class="space-y-3">${backLinkBtn("setResourceSection('home')", 'Resources')}${body}</div>` : body;
+    }
+
+    function renderBottomNav() {
+      document.getElementById('phoneBottomNav').innerHTML = CG_TABS.map(t => {
+        const on = state.tab === t.id;
+        return `
+          <button onclick="switchTab('${t.id}')" aria-current="${on ? 'page' : 'false'}"
+                  class="w-full min-w-0 flex flex-col items-center justify-center text-center py-0.5 rounded-xl transition ${on ? 'text-neuro-orange font-bold' : 'text-neuro-muted hover:text-neuro-ink'}">
+            <i class="fa-solid ${t.icon} text-[13px]"></i>
+            <span class="text-[9px] mt-0.5 whitespace-nowrap">${t.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function renderPhoneApp() {
+      const container = document.getElementById('phoneScreenContent');
+      renderBottomNav();
+      if (state.tab === 'home') container.innerHTML = renderPatientHome();
+      else if (state.tab === 'health') container.innerHTML = renderHealthTab();
+      else if (state.tab === 'resources') container.innerHTML = renderResourcesTab();
+      else if (state.tab === 'wellbeing') container.innerHTML = renderWellbeingScreen();
+      else container.innerHTML = renderPatientProfileScreen();
+      if (state.tab === 'home') initHomeCarousel();
+      else stopHomeCarousel();
+    }
+
 
     // ---------------------------------------------------------------------
     // CAREGIVER: PROFILE (Sarah's details, caregiving setup, John, settings)
@@ -8628,8 +9307,8 @@
     const WORK_LABELS = { full: 'Works full-time', part: 'Works part-time', none: 'Not working' };
     const USAGE_LABELS = {
       data: "John's health data", carelog: 'Care Log', guides: 'Care guides', wellbeing: 'My Wellbeing', circle: 'Care Circle',
-      programmes: 'Programmes', community: 'Community', finance: 'Financial Help', summary: 'Doctor summary', memories: "John's Memories",
-      evidence: 'Research', message: 'Messages to John'
+      programmes: 'Programmes', community: 'Community', finance: 'Financial Help', summary: 'Care Summary',
+      evidence: 'Research', message: 'Messages to John', search: 'Search'
     };
 
     function openPersonalInfoModal() {
@@ -8697,15 +9376,15 @@
           </div>
           <div class="space-y-1.5">
             <button onclick="saveSetup()" class="w-full py-2.5 rounded-xl bg-neuro-orange hover:bg-neuro-darkOrange text-white font-semibold text-xs shadow">Save</button>
-            <button onclick="closePhoneModal()" class="w-full py-2 rounded-xl bg-neuro-canvas text-neuro-ink font-semibold text-[11px] border border-neuro-border">Cancel</button>
+            <button onclick="openCaregivingProfileModal()" class="w-full py-2 rounded-xl bg-neuro-canvas text-neuro-ink font-semibold text-[11px] border border-neuro-border">Cancel</button>
           </div>
         </div>`;
     }
     function saveSetup() {
       Object.assign(state.sarah, state.setupDraft);
       state.finance.helper = state.sarah.helper;
-      closePhoneModal();
       renderPhoneApp();
+      openCaregivingProfileModal();
       showPhoneToast('Profile updated', 'Guides, tips and programmes now match your situation.');
     }
 
@@ -8720,68 +9399,56 @@
       showPhoneToast(state.usageSharing ? 'Thank you for helping' : 'Usage sharing off', state.usageSharing ? 'Anonymous usage helps the team improve the app for caregivers.' : 'Your app usage will no longer be shared.');
     }
 
-    function renderPatientProfileScreen() {
-      if (state.profileView === 'gallery') return renderGalleryScreen();
+    // ---- My Caregiving Profile (tap in, like Personal Information) ----
+    function openCaregivingProfileModal() {
       const s = state.sarah;
+      const row = (icon, label, value) => `
+        <div class="flex items-start gap-3 py-2.5">
+          <div class="w-8 h-8 rounded-lg bg-neuro-canvas border border-neuro-border flex items-center justify-center shrink-0"><i class="fa-solid ${icon} text-amber-700 text-[12px]"></i></div>
+          <div class="min-w-0">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">${label}</div>
+            <div class="text-[12.5px] text-neuro-ink leading-snug">${value}</div>
+          </div>
+        </div>`;
+      document.getElementById('phoneModalBadge').textContent = 'My Caregiving Profile';
+      document.getElementById('phoneModalContent').innerHTML = `
+        <div class="space-y-3 animate-screen">
+          <div class="bg-neuro-amberLight rounded-2xl p-3.5 border border-amber-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow"><i class="fa-solid fa-sliders text-lg"></i></div>
+            <div>
+              <h3 class="font-display font-extrabold text-sm text-neuro-ink">My Caregiving Profile</h3>
+              <p class="text-[11px] text-neuro-muted leading-snug">Used to tailor guides, tips and programmes for you</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-3 border border-neuro-border shadow-sm divide-y divide-neuro-border">
+            ${row('fa-heart', 'Relationship to John', s.relation)}
+            ${row('fa-cake-candles', 'Age', s.age)}
+            ${row('fa-briefcase', 'Work', WORK_LABELS[s.work])}
+            ${row('fa-house-user', 'Domestic helper', s.helper ? 'Yes' : 'No')}
+            ${row('fa-language', 'Preferred language', s.language)}
+          </div>
+          <div class="p-2.5 rounded-xl bg-neuro-canvas border border-neuro-border text-[11px] text-neuro-muted leading-snug space-y-0.5">
+            <div><i class="fa-solid fa-briefcase mr-1 text-amber-700"></i>Working: shorter lessons first, and alerts when tasks clash with work hours.</div>
+            <div><i class="fa-solid fa-house-user mr-1 text-amber-700"></i>Helper: shows helper training, guides and the levy concession.</div>
+          </div>
+          <button onclick="openSetupModal()" class="w-full py-2.5 rounded-xl bg-neuro-orange text-white font-semibold text-xs shadow"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
+          <button onclick="closePhoneModal()" class="w-full py-2 rounded-xl bg-neuro-canvas text-neuro-ink font-semibold text-[11px] border border-neuro-border">Back to Profile</button>
+        </div>`;
+      document.getElementById('phoneModalContent').scrollTop = 0;
+      document.getElementById('phoneModal').classList.remove('hidden');
+    }
+
+    // ---- Settings (notifications, text size, app usage) ----
+    function openSettings() { state.profileView = 'settings'; renderPhoneApp(); scrollPhoneTop(); }
+    function closeSettings() { state.profileView = 'home'; renderPhoneApp(); scrollPhoneTop(); }
+    function renderSettingsScreen() {
       const usage = Object.entries(state.usage).filter(([k]) => USAGE_LABELS[k]).sort((a, b) => b[1] - a[1]).slice(0, 5);
       const maxU = Math.max(1, ...usage.map(u => u[1]));
       const toggle = (on, onclick, onLabel = 'On', offLabel = 'Off') => `<button onclick="${onclick}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${on ? 'bg-neuro-teal text-white' : 'bg-gray-200 text-gray-600'}">${on ? onLabel : offLabel}</button>`;
       return `
         <div class="space-y-3 animate-screen">
-          <h2 class="font-display font-extrabold text-base text-neuro-ink">My Profile</h2>
-
-          <div class="bg-neuro-amberLight rounded-2xl p-3.5 border border-amber-200 flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white font-display font-extrabold text-base flex items-center justify-center shadow">ST</div>
-            <div class="flex-1 text-xs">
-              <h3 class="font-display font-extrabold text-sm text-neuro-ink">${s.name}</h3>
-              <p class="text-[11px] text-neuro-muted mt-0.5">Caregiver for John Tan (${s.relation === 'Daughter' || s.relation === 'Son' ? 'Dad' : 'John'})</p>
-            </div>
-          </div>
-
-          <button onclick="openPersonalInfoModal()" class="w-full text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange active:scale-[0.99] transition flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-neuro-amberLight text-amber-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-id-card"></i></div>
-            <div class="flex-1 min-w-0">
-              <div class="text-[12.5px] font-bold text-neuro-ink">Personal Information</div>
-              <div class="text-[10.5px] text-neuro-muted">Contact details and address</div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-xs shrink-0"></i>
-          </button>
-
-          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-xs text-neuro-ink flex items-center gap-1.5"><i class="fa-solid fa-sliders text-neuro-orange"></i> My Caregiving Profile</h3>
-              <button onclick="openSetupModal()" class="text-[10.5px] font-semibold text-neuro-orange"><i class="fa-solid fa-pen mr-0.5"></i>Edit</button>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${[s.relation, `Age ${s.age}`, WORK_LABELS[s.work], s.helper ? 'Has a helper' : 'No helper', s.language].map(c => `<span class="px-2 py-0.5 rounded-full bg-neuro-canvas border border-neuro-border text-[10.5px] font-semibold text-neuro-ink">${c}</span>`).join('')}
-            </div>
-            <p class="text-[10.5px] text-neuro-muted leading-snug">Used to tailor guides, tips and programmes for you.</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2.5">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-sm flex items-center justify-center shadow-sm">JT</div>
-              <div class="flex-1 min-w-0 leading-tight">
-                <div class="text-[12.5px] font-bold text-neuro-ink">John Tan · 72</div>
-                <div class="text-[10.5px] text-neuro-muted">ID #NS-2048 · ${state.profile.condition}</div>
-              </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Linked</span>
-            </div>
-            <div class="flex items-center gap-2 text-[10.5px] text-neuro-muted"><i class="fa-solid fa-heart-pulse text-neuro-teal"></i>Fitbit Charge 6 · synced 4 mins ago · battery 86%</div>
-            <div class="flex items-center gap-2 text-[10.5px] text-neuro-muted"><i class="fa-solid fa-lock text-neuro-muted"></i>John shares his steps, sleep and moods. His journal stays private.</div>
-            <button onclick="openJohnInfoModal()" class="w-full py-2 rounded-xl bg-neuro-blush border border-neuro-orange/30 text-neuro-deepOrange font-semibold text-[11.5px]">View John's details</button>
-          </div>
-
-          ${renderProfileMemoriesCard()}
-
-          <button onclick="openHomeView('circle')" class="w-full text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-people-roof"></i></div>
-            <div class="flex-1 min-w-0">
-              <div class="text-[12.5px] font-bold text-neuro-ink">Care Circle</div>
-              <div class="flex items-center gap-1 mt-0.5">${CIRCLE_MEMBERS.map(m => memberAvatar(m.id, 'w-5 h-5 text-[8px]')).join('')}<span class="text-[10.5px] text-neuro-muted ml-1">${CIRCLE_MEMBERS.length} members</span></div>
-            </div>
-            <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-xs shrink-0"></i>
-          </button>
+          ${backLinkBtn('closeSettings()', 'My Profile')}
+          <h2 class="font-display font-extrabold text-base text-neuro-ink flex items-center gap-2"><i class="fa-solid fa-gear text-neuro-muted text-sm"></i> Settings</h2>
 
           <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2">
             <h3 class="font-display font-bold text-xs text-neuro-ink">Notifications &amp; Preferences</h3>
@@ -8808,6 +9475,105 @@
                 <div class="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden"><div class="h-full rounded-full bg-neuro-teal/70" style="width:${(n / maxU) * 100}%"></div></div>
                 <span class="w-8 text-right text-[10.5px] font-bold text-neuro-ink">${n}×</span>
               </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    // ---- John's details (his device and what he shares are shown here, not on the Profile card) ----
+    function openJohnInfoModal() {
+      const row = (icon, label, value) => `
+        <div class="flex items-start gap-3 py-2.5">
+          <div class="w-8 h-8 rounded-lg bg-neuro-canvas border border-neuro-border flex items-center justify-center shrink-0"><i class="fa-solid ${icon} text-neuro-deepOrange text-[12px]"></i></div>
+          <div class="min-w-0">
+            <div class="text-[9.5px] font-bold uppercase tracking-wider text-neuro-muted">${label}</div>
+            <div class="text-[12.5px] text-neuro-ink leading-snug">${value}</div>
+          </div>
+        </div>`;
+      document.getElementById('phoneModalBadge').textContent = "John's Details";
+      document.getElementById('phoneModalContent').innerHTML = `
+        <div class="space-y-3 animate-screen">
+          <div class="bg-neuro-blush rounded-2xl p-3.5 border border-[#F4E3D6] flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-base flex items-center justify-center shadow">JT</div>
+            <div class="flex-1">
+              <h3 class="font-display font-extrabold text-sm text-neuro-ink">John Tan</h3>
+              <p class="text-[11px] text-neuro-muted">ID #NS-2048</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Linked</span>
+          </div>
+          <div class="bg-white rounded-2xl px-3 border border-neuro-border shadow-sm divide-y divide-neuro-border">
+            ${row('fa-user', 'Full name', 'John Tan')}
+            ${row('fa-hashtag', 'Participant ID', 'NS-2048')}
+            ${row('fa-cake-candles', 'Age', '72')}
+            ${row('fa-brain', 'Health condition', state.profile.condition)}
+            ${row('fa-person-cane', 'Frailty', state.profile.frailty)}
+            ${row('fa-house', 'Home address', `${state.profile.address} (S141085)`)}
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-neuro-tealLight text-neuro-teal flex items-center justify-center"><i class="fa-solid fa-heart-pulse"></i></div>
+              <div class="text-xs">
+                <div class="font-bold text-neuro-ink">Fitbit Charge 6</div>
+                <div class="text-[10.5px] text-neuro-muted">Synced 4 mins ago · Battery 86%</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Connected</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-neuro-canvas border border-neuro-border flex items-start gap-2.5">
+            <i class="fa-solid fa-lock text-neuro-muted text-[12px] mt-0.5"></i>
+            <p class="text-[11.5px] text-neuro-ink leading-snug">John shares his steps, sleep and moods with you. His journal stays private.</p>
+          </div>
+          <button onclick="closePhoneModal()" class="w-full py-2.5 rounded-xl bg-neuro-orange text-white font-semibold text-xs shadow">Back to Profile</button>
+        </div>`;
+      document.getElementById('phoneModalContent').scrollTop = 0;
+      document.getElementById('phoneModal').classList.remove('hidden');
+    }
+
+    function renderPatientProfileScreen() {
+      if (state.profileView === 'settings') return renderSettingsScreen();
+      if (state.profileView === 'gallery') return renderGalleryScreen();
+      const s = state.sarah;
+      const tileCard = (onclick, icon, tile, title, body) => `
+        <button onclick="${onclick}" class="text-left bg-white rounded-2xl p-3 border border-neuro-border shadow-sm hover:border-neuro-orange active:scale-[0.98] transition flex flex-col gap-2 min-h-[112px]">
+          <div class="flex items-start justify-between">
+            <div class="w-9 h-9 rounded-xl ${tile} flex items-center justify-center shrink-0"><i class="fa-solid ${icon}"></i></div>
+            <i class="fa-solid fa-chevron-right text-neuro-muted/60 text-[10px] mt-1"></i>
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-[12.5px] font-bold text-neuro-ink leading-tight">${title}</div>
+            ${body}
+          </div>
+        </button>`;
+      const sub = text => `<div class="text-[10.5px] text-neuro-muted leading-snug">${text}</div>`;
+      return `
+        <div class="space-y-3 animate-screen">
+          <h2 class="font-display font-extrabold text-base text-neuro-ink">My Profile</h2>
+
+          <div class="bg-neuro-amberLight rounded-2xl p-3.5 border border-amber-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white font-display font-extrabold text-base flex items-center justify-center shadow">ST</div>
+            <div class="flex-1 text-xs">
+              <h3 class="font-display font-extrabold text-sm text-neuro-ink">${s.name}</h3>
+              <p class="text-[11px] text-neuro-muted mt-0.5">Caregiver for John Tan (${s.relation === 'Daughter' || s.relation === 'Son' ? 'Dad' : 'John'})</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 border border-neuro-border shadow-sm space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-2xl bg-neuro-orange text-white font-display font-extrabold text-sm flex items-center justify-center shadow-sm">JT</div>
+              <div class="flex-1 min-w-0 leading-tight">
+                <div class="text-[12.5px] font-bold text-neuro-ink">John Tan · 72</div>
+                <div class="text-[10.5px] text-neuro-muted">ID #NS-2048 · ${state.profile.condition}</div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Linked</span>
+            </div>
+            <button onclick="openJohnInfoModal()" class="w-full py-2 rounded-xl bg-neuro-blush border border-neuro-orange/30 text-neuro-deepOrange font-semibold text-[11.5px]">View John's details</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${tileCard('openPersonalInfoModal()', 'fa-id-card', 'bg-neuro-amberLight text-amber-700', 'Personal Information', sub('Contact details and address'))}
+            ${tileCard('openCaregivingProfileModal()', 'fa-sliders', 'bg-neuro-blush text-neuro-deepOrange', 'My Caregiving Profile', sub(`${WORK_LABELS[s.work]} · ${s.helper ? 'Has a helper' : 'No helper'}`))}
+            ${tileCard("openHomeView('circle')", 'fa-people-roof', 'bg-sky-50 text-sky-700', 'Care Circle',
+              `<div class="flex items-center gap-1 pt-0.5">${CIRCLE_MEMBERS.map(m => memberAvatar(m.id, 'w-5 h-5 text-[8px]')).join('')}<span class="text-[10.5px] text-neuro-muted ml-0.5 whitespace-nowrap">${CIRCLE_MEMBERS.length} members</span></div>`)}
+            ${tileCard('openSettings()', 'fa-gear', 'bg-gray-100 text-neuro-muted', 'Settings', sub('Notifications, text size and app usage'))}
           </div>
         </div>`;
     }
